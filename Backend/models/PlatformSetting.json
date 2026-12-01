@@ -1,9 +1,0 @@
-{
-  "collection": "platformsettings",
-  "timestamps": true,
-  "fields": {
-    "key": { "type": "String", "required": true, "unique": true },
-    "value": { "type": "Mixed" },
-    "description": { "type": "String" }
-  }
-}

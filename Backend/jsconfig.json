@@ -1,9 +1,0 @@
-{
-  "compilerOptions": {
-    "module": "commonjs",
-    "target": "es2022",
-    "resolveJsonModule": true,
-    "checkJs": false
-  },
-  "include": ["**/*.js", "**/*.json"]
-}
