@@ -1,0 +1,37 @@
+{
+  "collection": "matches",
+  "timestamps": true,
+  "fields": {
+    "title": { "type": "String", "required": true },
+    "created_by": { "type": "Mixed", "required": true },
+    "author_name": { "type": "String" },
+    "sport_name": { "type": "String" },
+    "sports_id": { "type": "Mixed" },
+    "ground_name": { "type": "String" },
+    "ground_city": { "type": "String" },
+    "ground_id": { "type": "Mixed" },
+    "match_date": { "type": "Date" },
+    "start_time": { "type": "String" },
+    "end_time": { "type": "String" },
+    "min_players": { "type": "Number", "default": 1 },
+    "max_players": { "type": "Number", "default": 5 },
+    "current_players": { "type": "Number", "default": 1 },
+    "skill_level": { "type": "String", "default": "Beginner" },
+    "visibility": { "type": "String", "default": "Public" },
+    "entry_fee": { "type": "String", "default": "0.00" },
+    "result": { "type": "String", "default": "" },
+    "match_status": { "type": "String", "default": "Open" },
+    "image_url": { "type": "String" },
+    "photo": { "type": "String" },
+    "content": { "type": "String" },
+    "description": { "type": "String" },
+    "participants": [{
+      "user_id": { "type": "Mixed" },
+      "name": { "type": "String" },
+      "username": { "type": "String" },
+      "photo": { "type": "String" },
+      "join_status": { "type": "String", "default": "Confirmed" },
+      "joined_at": { "type": "Date" }
+    }]
+  }
+}

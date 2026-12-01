@@ -1,0 +1,25 @@
+{
+  "collection": "tournament_inquiries",
+  "fields": {
+    "inquiryId": { "type": "String", "unique": true },
+    "turfId": { "type": "ObjectId", "ref": "Ground", "default": null },
+    "ground_name": { "type": "String", "default": "" },
+    "city": { "type": "String", "default": "" },
+    "ownerId": { "type": "ObjectId", "ref": "TurfOwner", "default": null },
+    "ownerEmail": { "type": "String", "default": "" },
+    "tournamentName": { "type": "String", "required": true },
+    "sport": { "type": "String", "default": "Cricket" },
+    "expectedTeams": { "type": "String", "default": "16 Teams" },
+    "tournamentType": { "type": "String", "default": "League + Knockout" },
+    "startDate": { "type": "String", "default": "" },
+    "durationDays": { "type": "String", "default": "2 Days" },
+    "organizerName": { "type": "String", "required": true },
+    "organizerPhone": { "type": "String", "required": true },
+    "organization": { "type": "String", "default": "" },
+    "services": { "type": "Array", "default": [] },
+    "notes": { "type": "String", "default": "" },
+    "status": { "type": "String", "default": "pending" },
+    "quotedPrice": { "type": "Number", "default": 0 }
+  },
+  "timestamps": true
+}

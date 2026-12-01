@@ -1,0 +1,12 @@
+{
+  "collection": "sports",
+  "timestamps": true,
+  "fields": {
+    "sport_name": { "type": "String", "required": true, "unique": true },
+    "min_players": { "type": "Number", "default": 2 },
+    "max_players": { "type": "Number", "default": 10 },
+    "description": { "type": "String", "default": "" },
+    "icon": { "type": "String", "default": "trophy" },
+    "status": { "type": "String", "default": "Active" }
+  }
+}

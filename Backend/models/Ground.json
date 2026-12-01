@@ -1,0 +1,51 @@
+{
+  "collection": "grounds",
+  "timestamps": true,
+  "fields": {
+    "ownerId": { "type": "ObjectId", "ref": "TurfOwner" },
+    "name": { "type": "String" },
+    "ground_name": { "type": "String" },
+    "description": { "type": "String", "default": "" },
+    "sports": ["String"],
+    "photos": ["String"],
+    "coverPhoto": { "type": "String" },
+    "address": {
+      "line1": { "type": "String" },
+      "area": { "type": "String" },
+      "city": { "type": "String" },
+      "state": { "type": "String" },
+      "pincode": { "type": "String" }
+    },
+    "city": { "type": "String" },
+    "area": { "type": "String" },
+    "location": {
+      "type": { "type": "String", "enum": ["Point"], "default": "Point" },
+      "coordinates": ["Number"]
+    },
+    "pricePerHour": { "type": "Number", "default": 0 },
+    "pricing": {
+      "weekdayPrice": { "type": "Number" },
+      "weekendPrice": { "type": "Number" },
+      "peakHourPrice": { "type": "Number" },
+      "peakHours": [{ "start": { "type": "String" }, "end": { "type": "String" } }],
+      "currency": { "type": "String", "default": "INR" }
+    },
+    "advanceAmount": { "type": "Number", "default": 0 },
+    "cancellationPolicy": { "type": "String", "default": "" },
+    "approvalStatus": { "type": "String", "enum": ["pending", "approved", "rejected"], "default": "pending" },
+    "amenities": ["String"],
+    "openTime": { "type": "String", "default": "06:00" },
+    "closeTime": { "type": "String", "default": "23:00" },
+    "slotDuration": { "type": "Number", "default": 60 },
+    "contactPhone": { "type": "String", "default": "" },
+    "avgRating": { "type": "Number", "default": 0 },
+    "reviewCount": { "type": "Number", "default": 0 },
+    "isActive": { "type": "Boolean", "default": true },
+    "status": { "type": "String", "default": "Active" }
+  },
+  "indexes": [
+    { "fields": { "location": "2dsphere" }, "options": { "sparse": true } },
+    { "fields": { "address.city": 1 } },
+    { "fields": { "ownerId": 1 } }
+  ]
+}

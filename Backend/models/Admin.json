@@ -1,0 +1,16 @@
+{
+  "collection": "admins",
+  "timestamps": true,
+  "fields": {
+    "email": { "type": "String", "required": true, "unique": true },
+    "password": { "type": "String", "required": true },
+    "full_name": { "type": "String", "default": "Admin" },
+    "username": { "type": "String" },
+    "role": { "type": "String", "default": "Administrator" },
+    "designation": { "type": "String", "default": "Platform Manager" },
+    "department": { "type": "String", "default": "Operations" },
+    "mobile": { "type": "String", "default": "" },
+    "profile_photo": { "type": "String", "default": "" },
+    "status": { "type": "String", "default": "Active" }
+  }
+}
