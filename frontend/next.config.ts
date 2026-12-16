@@ -4,17 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   async redirects() {
     return [
-      { source: "/LandingPanel", destination: "/home", permanent: true },
-      {
-        source: "/LandingPanel/:page(faq|blog|contact|about|login|signup)",
-        destination: "/:page",
-        permanent: true,
-      },
-      {
-        source: "/LandingPanel/blog/:slug",
-        destination: "/blog/:slug",
-        permanent: true,
-      },
+      { source: "/LandingPanel", destination: "/LandingPanel/home", permanent: false },
+      { source: "/home", destination: "/LandingPanel/home", permanent: false },
     ];
   },
   async rewrites() {
