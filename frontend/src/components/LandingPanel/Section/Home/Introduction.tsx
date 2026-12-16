@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LANDING_ROUTES } from "@/constants";
+import { LANDING_ROUTES } from "@/constants/LandingPanel";
 
 const FEATURE_MILESTONES = [
   {

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EyeButton } from "@/components/common";
-import { LANDING_ROUTES } from "@/constants";
+import { LANDING_ROUTES } from "@/constants/LandingPanel";
 
 const CENTER_LINKS = [
   { label: "FAQ", href: LANDING_ROUTES.FAQ },

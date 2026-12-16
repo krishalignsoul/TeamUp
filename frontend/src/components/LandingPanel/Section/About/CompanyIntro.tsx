@@ -1,4 +1,4 @@
-import { ABOUT_INTRO } from "@/constants/data/LandingPanel/about";
+import { ABOUT_INTRO } from "@/constants/LandingPanel";
 
 export default function CompanyIntro() {
   return (

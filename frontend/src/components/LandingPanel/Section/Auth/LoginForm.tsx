@@ -1,7 +1,7 @@
 "use client";
 
 import { EyeButton } from "@/components/common";
-import { LANDING_ROUTES } from "@/constants";
+import { LANDING_ROUTES } from "@/constants/LandingPanel";
 import Link from "next/link";
 import { useState } from "react";
 

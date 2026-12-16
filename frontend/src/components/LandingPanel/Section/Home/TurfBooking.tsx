@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { FEATURED_TURFS } from "@/constants/data/LandingPanel/turfs";
+import { FEATURED_TURFS } from "@/constants/LandingPanel";
 
 export default function TurfBooking() {
   const [activeId, setActiveId] = useState<string>(FEATURED_TURFS[0]?.id ?? "");

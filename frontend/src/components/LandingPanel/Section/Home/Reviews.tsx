@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PLAYER_REVIEWS } from "@/constants/data/LandingPanel/reviews";
+import { PLAYER_REVIEWS } from "@/constants/LandingPanel";
 
 function StarRating({ rating }: { rating: number }) {
   return (

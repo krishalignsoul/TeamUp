@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ASSETS, LANDING_ROUTES } from "@/constants";
+import { ASSETS, LANDING_ROUTES } from "@/constants/LandingPanel";
 import Introduction from "@/components/LandingPanel/Section/Home/Introduction";
 import OpeningBanner from "@/components/LandingPanel/Section/Home/OpeningBanner";
 import RecentMatches from "@/components/LandingPanel/Section/Home/RecentMatches";

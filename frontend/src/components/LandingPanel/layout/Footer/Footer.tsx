@@ -1,7 +1,6 @@
 import Link from "next/link";
 import HalftoneWordmark from "@/components/LandingPanel/layout/Footer/HalftoneWordmark";
-import { LANDING_ROUTES } from "@/constants";
-import { SOCIAL_LINKS } from "@/constants/data/LandingPanel/socialLinks";
+import { LANDING_ROUTES, SOCIAL_LINKS } from "@/constants/LandingPanel";
 
 const PLATFORM_LINKS = [
   { label: "Home", href: LANDING_ROUTES.HOME },

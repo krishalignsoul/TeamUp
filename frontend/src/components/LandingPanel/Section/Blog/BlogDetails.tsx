@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LANDING_ROUTES } from "@/constants";
-import type { BlogPost } from "@/constants/data/LandingPanel/landing.types";
+import { LANDING_ROUTES } from "@/constants/LandingPanel";
+import type { BlogPost } from "@/types/LandingPanel/landing.types";
 
 interface BlogDetailsProps {
   post: BlogPost;

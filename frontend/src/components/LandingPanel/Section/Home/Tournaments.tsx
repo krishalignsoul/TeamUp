@@ -1,4 +1,4 @@
-import { UPCOMING_TOURNAMENTS } from "@/constants/data/LandingPanel/tournaments";
+import { UPCOMING_TOURNAMENTS } from "@/constants/LandingPanel";
 
 export default function Tournaments() {
   return (

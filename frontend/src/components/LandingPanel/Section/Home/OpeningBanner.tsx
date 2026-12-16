@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ASSETS, LANDING_ROUTES } from "@/constants";
+import { ASSETS, LANDING_ROUTES } from "@/constants/LandingPanel";
 
 export default function OpeningBanner() {
   const [pointer, setPointer] = useState<{ x: number; y: number }>({ x: 0, y: 0 });

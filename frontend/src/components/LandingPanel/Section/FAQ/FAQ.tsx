@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { LANDING_ROUTES } from "@/constants";
+import { FAQ_ITEMS, LANDING_ROUTES } from "@/constants/LandingPanel";
 import FAQItem from "@/components/LandingPanel/Section/FAQ/FAQItem";
-import { FAQ_ITEMS } from "@/constants/data/LandingPanel/faq";
 
 export default function FAQ() {
   const [openId, setOpenId] = useState<string | null>(null);

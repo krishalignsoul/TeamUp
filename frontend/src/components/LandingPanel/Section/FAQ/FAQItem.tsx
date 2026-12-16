@@ -1,6 +1,6 @@
 "use client";
 
-import type { FAQItemData } from "@/constants/data/LandingPanel/landing.types";
+import type { FAQItemData } from "@/types/LandingPanel/landing.types";
 
 interface FAQItemProps {
   item: FAQItemData;

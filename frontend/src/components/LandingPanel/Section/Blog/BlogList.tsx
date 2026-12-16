@@ -1,5 +1,5 @@
 import BlogCard from "@/components/LandingPanel/Section/Blog/BlogCard";
-import type { BlogPost } from "@/constants/data/LandingPanel/landing.types";
+import type { BlogPost } from "@/types/LandingPanel/landing.types";
 
 interface BlogListProps {
   posts: BlogPost[];

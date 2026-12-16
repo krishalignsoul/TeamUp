@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { siteMetadata } from "@/config/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,11 +8,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "TeamUp — Find Your Game. Book the Turf. Play Tonight.",
-  description:
-    "Book turfs, jump into random matches, or enter tournaments — solo or with your whole squad on TeamUp.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,

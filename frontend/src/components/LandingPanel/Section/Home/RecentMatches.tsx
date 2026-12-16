@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RECENT_MATCHES } from "@/constants/data/LandingPanel/matches";
+import { RECENT_MATCHES } from "@/constants/LandingPanel";
 
 const FILTER_OPTIONS = ["All Notes", "Football", "Cricket", "Badminton"];
 

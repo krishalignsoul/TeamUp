@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TEAM_MEMBERS } from "@/constants/data/LandingPanel/about";
+import { TEAM_MEMBERS } from "@/constants/LandingPanel";
 
 export default function OurTeam() {
   return (

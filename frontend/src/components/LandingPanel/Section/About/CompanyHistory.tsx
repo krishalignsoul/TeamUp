@@ -1,4 +1,4 @@
-import { COMPANY_HISTORY } from "@/constants/data/LandingPanel/about";
+import { COMPANY_HISTORY } from "@/constants/LandingPanel";
 
 export default function CompanyHistory() {
   return (

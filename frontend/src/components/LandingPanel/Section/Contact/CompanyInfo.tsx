@@ -1,4 +1,4 @@
-import { COMPANY_INFO } from "@/constants/data/LandingPanel/company";
+import { COMPANY_INFO } from "@/constants/LandingPanel";
 
 export default function CompanyInfo() {
   const details = [

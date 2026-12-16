@@ -1,5 +1,5 @@
 import BlogList from "@/components/LandingPanel/Section/Blog/BlogList";
-import { BLOG_POSTS } from "@/constants/data/LandingPanel/blogs";
+import { BLOG_POSTS } from "@/constants/LandingPanel";
 
 export default function Blog() {
   return (
