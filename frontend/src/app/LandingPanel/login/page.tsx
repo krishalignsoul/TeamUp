@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LoginForm } from "@/components/LandingPanel/Section/Auth";
+import LoginForm from "@/components/LandingPanel/Auth/LoginForm";
 
 export const metadata: Metadata = {
   title: "Login — TeamUp",

@@ -1,0 +1,16 @@
+import BlogCard from "@/components/LandingPanel/Blog/BlogCard";
+import type { BlogPost } from "@/types/landing.types";
+
+interface BlogListProps {
+  posts: BlogPost[];
+}
+
+export default function BlogList({ posts }: BlogListProps) {
+  return (
+    <div className="grid gap-6 md:grid-cols-2">
+      {posts.map((post) => (
+        <BlogCard key={post.id} post={post} />
+      ))}
+    </div>
+  );
+}

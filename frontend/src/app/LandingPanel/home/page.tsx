@@ -1,4 +1,4 @@
-import { Home } from "@/components/LandingPanel/Section/Home";
+import Home from "@/components/LandingPanel/Home/Home";
 
 export default function LandingHomePage() {
   return <Home />;

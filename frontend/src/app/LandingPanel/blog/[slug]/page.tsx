@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BlogDetails } from "@/components/LandingPanel/Section/Blog";
+import BlogDetails from "@/components/LandingPanel/Blog/BlogDetails";
 import { BLOG_POSTS } from "@/constants/LandingPanel";
 
 interface BlogPostPageProps {

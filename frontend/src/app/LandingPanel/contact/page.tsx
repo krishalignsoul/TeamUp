@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactUs } from "@/components/LandingPanel/Section/Contact";
+import ContactUs from "@/components/LandingPanel/Contact/ContactUs";
 
 export const metadata: Metadata = {
   title: "Contact Us — TeamUp",

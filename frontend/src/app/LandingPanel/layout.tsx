@@ -1,5 +1,6 @@
-import { NoInternetBanner } from "@/components/common";
-import { Footer, Navbar } from "@/components/LandingPanel/layout";
+import { NoInternetBanner } from "@/components/common/NoInternetBanner";
+import Footer from "@/components/LandingPanel/layout/Footer";
+import Navbar from "@/components/LandingPanel/layout/Navbar";
 
 export default function LandingLayout({
   children,
