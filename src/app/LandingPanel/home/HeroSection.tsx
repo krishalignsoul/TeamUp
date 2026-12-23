@@ -257,7 +257,7 @@ export default function HeroSection() {
           className="absolute inset-0 bg-gradient-to-r from-[#0F100F]/90 via-[#0F100F]/65 to-[#0F100F]/35"
         />
         <div className="relative z-10 mx-auto w-full max-w-6xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D9E83A]">
+          <p className="text-label font-semibold uppercase tracking-[0.22em] text-[#D9E83A]">
             {hero.reservationLabel}
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-[0.96] tracking-[-0.035em] text-[#F5F4EE] sm:text-7xl">
@@ -337,7 +337,7 @@ export default function HeroSection() {
           aria-hidden="true"
           className="pointer-events-none relative z-10 flex w-full -translate-y-[10svh] items-center justify-center px-4 will-change-transform sm:translate-y-0"
         >
-          <span className="select-none text-center text-[clamp(2.9rem,19.5vw,21vw)] font-black uppercase leading-[0.88] tracking-[-0.06em] text-[#DAD7D0]">
+          <span className="select-none text-center text-title-brand font-black uppercase leading-[0.88] tracking-[-0.06em] text-[#DAD7D0]">
             {hero.wordmark}
           </span>
         </div>
@@ -357,7 +357,7 @@ export default function HeroSection() {
           ref={beat1FooterRef}
           className="pointer-events-none absolute inset-x-0 bottom-[max(88px,13svh)] z-30 mx-auto max-w-6xl px-5 will-change-transform sm:bottom-[13%] sm:px-[5vw]"
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B8C84]">
+          <p className="text-micro font-semibold uppercase tracking-[0.22em] text-[#8B8C84]">
             {hero.sports}
           </p>
           <p className="mt-1.5 text-xl font-medium tracking-[-0.02em] text-[#F5F4EE] sm:text-2xl">
@@ -372,10 +372,10 @@ export default function HeroSection() {
           className="pointer-events-none absolute inset-x-0 bottom-[max(92px,14svh)] z-30 mx-auto px-5 will-change-transform sm:px-[5vw]"
         >
           <div className="text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B8C84] sm:text-[11px]">
+            <p className="text-micro font-semibold uppercase tracking-[0.22em] text-[#8B8C84] sm:text-label">
               {hero.strokeLabel}
             </p>
-            <h1 className="mt-2.5 text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
+            <h1 className="mt-2.5 text-title-hero font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
               {hero.strokeFirstLine}
               <br />
               {hero.strokeSecondLine}
@@ -395,10 +395,10 @@ export default function HeroSection() {
           className="pointer-events-none absolute inset-x-0 bottom-[max(92px,14svh)] z-30 mx-auto px-5 will-change-transform sm:px-[5vw]"
         >
           <div className="text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-[11px]">
+            <p className="text-micro font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-label">
               {hero.courtLabel}
             </p>
-            <h2 className="mt-2.5 text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
+            <h2 className="mt-2.5 text-title-hero font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
               {hero.courtFirstLine}
               <br />
               {hero.courtSecondLine}
@@ -414,13 +414,13 @@ export default function HeroSection() {
           ref={beat4Ref}
           data-grounds=""
           style={{ opacity: 0, pointerEvents: "none" }}
-          className="absolute inset-x-0 bottom-[max(92px,14svh)] z-30 mx-auto px-5 will-change-transform sm:px-[5vw] md:bottom-auto md:top-[max(78px,14svh)] md:[&_h2]:text-[min(5.3vw,8svh)] md:[&_p:nth-of-type(2)]:hidden lg:[@media(min-height:760px)]:[&_p:nth-of-type(2)]:block"
+          className="absolute inset-x-0 bottom-[max(92px,14svh)] z-30 mx-auto px-5 will-change-transform sm:px-[5vw] md:bottom-auto md:top-[max(78px,14svh)] md:[&_h2]:text-title-hero-compact md:[&_p:nth-of-type(2)]:hidden lg:[@media(min-height:760px)]:[&_p:nth-of-type(2)]:block"
         >
           <div className="text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-[11px]">
+            <p className="text-micro font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-label">
               {hero.groundsLabel}
             </p>
-            <h2 className="mt-2.5 max-w-[10ch] text-balance text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
+            <h2 className="mt-2.5 max-w-[10ch] text-balance text-title-hero font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
               {hero.title}
             </h2>
             <p className="mt-3 max-w-[32ch] text-xs leading-snug text-[#D4D4CE] sm:text-sm">
@@ -446,7 +446,7 @@ export default function HeroSection() {
             <div className="flex flex-col gap-2">
               <span
                 ref={chapterLabelRef}
-                className="truncate text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5F4EE]/90 sm:tracking-[0.2em]"
+                className="truncate text-micro font-semibold uppercase tracking-[0.15em] text-[#F5F4EE]/90 sm:tracking-[0.2em]"
               >
                 {hero.chapters[0]}
               </span>
@@ -465,7 +465,7 @@ export default function HeroSection() {
                 ref={centerCueRef}
                 type="button"
                 onClick={handleCenterCueClick}
-                className="pointer-events-auto cursor-pointer text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5F4EE]/75 transition-colors hover:text-[#D9E83A]"
+                className="pointer-events-auto cursor-pointer text-micro font-semibold uppercase tracking-[0.22em] text-[#F5F4EE]/75 transition-colors hover:text-[#D9E83A]"
               >
                 {hero.scroll}
               </button>
@@ -477,7 +477,7 @@ export default function HeroSection() {
                 ref={skipBtnRef}
                 type="button"
                 onClick={handleSkipOrReplay}
-                className="pointer-events-auto cursor-pointer text-right text-[10px] font-semibold uppercase tracking-[0.15em] text-[#F5F4EE]/80 transition-colors hover:text-[#D9E83A] sm:tracking-[0.22em]"
+                className="pointer-events-auto cursor-pointer text-right text-micro font-semibold uppercase tracking-[0.15em] text-[#F5F4EE]/80 transition-colors hover:text-[#D9E83A] sm:tracking-[0.22em]"
               >
                 {hero.skip}
               </button>

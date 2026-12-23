@@ -24,7 +24,7 @@
 .marker span {
   background: #101813;
   color: white;
-  font-size: clamp(12px, 1.2vw, 17px);
+  font-size: calc(clamp(12px, 1.2vw, 17px) * var(--type-scale));
   font-weight: 650;
   white-space: nowrap;
   padding: 0 1.15em;
@@ -72,13 +72,13 @@
   box-shadow: 0 16px 52px #0005;
   animation: appear .25s ease-out both;
 }
-.close { position: absolute; top: 4px; right: 6px; width: 38px; height: 38px; font-size: 22px; cursor: pointer; }
-.card small { color: var(--lime); font-size: 12px; font-weight: 600; text-transform: uppercase; }
-.card h3 { font-size: clamp(24px,2.45vw,36px); font-weight: 650; letter-spacing: -.03em; margin: 4px 0; }
-.card p { font-size: clamp(12px,1.08vw,16px); color: #dbe1dc; }
-.request { width: 100%; border-radius: 100px; min-height: 44px; margin-top: 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.close { position: absolute; top: 4px; right: 6px; width: 38px; height: 38px; font-size: calc(22px * var(--type-scale)); cursor: pointer; }
+.card small { color: var(--lime); font-size: calc(12px * var(--type-scale)); font-weight: 600; text-transform: uppercase; }
+.card h3 { font-size: calc(clamp(24px,2.45vw,36px) * var(--type-scale)); font-weight: 650; letter-spacing: -.03em; margin: 4px 0; }
+.card p { font-size: calc(clamp(12px,1.08vw,16px) * var(--type-scale)); color: #dbe1dc; }
+.request { width: 100%; border-radius: 100px; min-height: 44px; margin-top: 14px; font-size: calc(15px * var(--type-scale)); font-weight: 700; cursor: pointer; }
 .request:disabled { background: #263c30; color: var(--lime); cursor: default; }
-.note { color: #adbcaf; font-size: 11px; text-align: center; margin-top: 6px; }
+.note { color: #adbcaf; font-size: calc(11px * var(--type-scale)); text-align: center; margin-top: 6px; }
 @keyframes land {
   from { opacity: 0; visibility: hidden; }
   to { opacity: 1; visibility: visible; }
@@ -98,7 +98,7 @@
   .map { inset: 32% auto auto 50%; translate: -50% -32%; width: min(100%, 100cqh * 1671 / 941); height: auto; aspect-ratio: 1671 / 941; }
   .marker { width: 44px; height: 48px; padding-bottom: 20px; }
   .marker::before { height: 20px; }
-  .marker span { flex-shrink: 0; font-size: 11px; padding-inline: 8px; }
+  .marker span { flex-shrink: 0; font-size: calc(11px * var(--type-scale)); padding-inline: 8px; }
   .marker:nth-of-type(1) { height: 92px; padding-bottom: 64px; }
   .marker:nth-of-type(1)::before { height: 64px; }
   .marker:nth-of-type(2) span { translate: -28% 0; }
@@ -113,13 +113,13 @@
 }
 
 @media (width < 400px) {
-  .marker span { font-size: 10px; padding-inline: 7px; }
+  .marker span { font-size: calc(10px * var(--type-scale)); padding-inline: 7px; }
 }
 @media (max-height: 600px) {
   .marker { height: 40px; padding-bottom: 14px; }
   .marker::before { height: 14px; }
   .card { padding: 10px 16px; bottom: 52px; }
-  .card h3 { font-size: 21px; margin: 0; }
+  .card h3 { font-size: calc(21px * var(--type-scale)); margin: 0; }
   .request { margin-top: 6px; min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {

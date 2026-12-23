@@ -131,7 +131,7 @@ export default function TurfBooking() {
 
                 {/* Top Bar: Rating Badge + Expand/Close Circle */}
                 <div className="relative z-10 flex items-center justify-between gap-2 p-4 sm:p-5">
-                  <span className="truncate rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
+                  <span className="truncate rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-micro font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
                     {turf.rating} ★ ({turf.reviewCount}) · {turf.location}
                   </span>
 
@@ -172,7 +172,7 @@ export default function TurfBooking() {
                           <span className="ml-1 text-xs text-white/75">{turfBooking.rateUnit}</span>
                         </div>
 
-                        <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                        <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-label font-semibold text-white backdrop-blur-md">
                           {turf.timings}
                         </span>
                       </div>

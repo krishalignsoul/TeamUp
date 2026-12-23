@@ -187,8 +187,8 @@ export default function Reviews() {
                     isShowingReview ? "opacity-0" : "opacity-100"
                   }`}
                 >
-                  <p className="truncate text-[13px] font-bold leading-tight">{item.playerName}</p>
-                  <p className="truncate text-[10px] text-white/80">{item.role} · {item.sport}</p>
+                  <p className="truncate text-small font-bold leading-tight">{item.playerName}</p>
+                  <p className="truncate text-micro text-white/80">{item.role} · {item.sport}</p>
                 </div>
 
                 {/* Solid Review Overlay on Hover / Focus / Tap */}
@@ -199,14 +199,14 @@ export default function Reviews() {
                 >
                   <div className="space-y-1.5">
                     <StarRating rating={item.rating} />
-                    <p className="text-[10.5px] leading-[1.38] text-white/95">
+                    <p className="text-review leading-[1.38] text-white/95">
                       {item.review}
                     </p>
                   </div>
 
                   <div className="pt-1.5">
-                    <p className="truncate text-[12px] font-bold text-white">{item.playerName}</p>
-                    <p className="truncate text-[10px] text-white/75">{item.role} · {item.sport}</p>
+                    <p className="truncate text-desc-caption font-bold text-white">{item.playerName}</p>
+                    <p className="truncate text-micro text-white/75">{item.role} · {item.sport}</p>
                   </div>
                 </div>
               </button>

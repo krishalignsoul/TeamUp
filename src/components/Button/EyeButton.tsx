@@ -116,7 +116,7 @@ export function EyeButton({
     </span>
   );
 
-  const sharedClasses = `group inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3e635] ${VARIANT_CLASSES[variant]} ${className}`;
+  const sharedClasses = `group inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-button-md font-semibold transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a3e635] ${VARIANT_CLASSES[variant]} ${className}`;
 
   if (href) {
     return (

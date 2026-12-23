@@ -16,3 +16,14 @@ export const LANDING_ROUTES = {
 } as const;
 
 export const ROUTES = LANDING_ROUTES;
+
+export const CRM_ROUTES = {
+  root: "/crm",
+  login: "/CRM/Auth",
+  register: "/crm/register",
+  registerPage: "/CRM/register",
+  forgotPassword: "/crm/forgot-password",
+  forgotPasswordPage: "/CRM/Auth/forgot-password",
+  resetPassword: "/crm/reset-password",
+  resetPasswordPage: "/CRM/Auth/reset-password",
+} as const;

@@ -1,30 +1,201 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f3f7f4;
-  --foreground: #0f1a14;
+/* TeamUp brand and status colours */
+@theme static {
+  --color-dark-forest: #003D2E;
+  --color-deep-emerald: #005540;
+  --color-emerald: #007A5A;
+  --color-bright-emerald: #00B884;
+  --color-mint: #34D399;
+  --color-soft-mint: #D1FAE5;
+  --color-pale-green: #ECFDF5;
+  --color-champagne-gold: #E8CF88;
+  --color-white: #FFFFFF;
+
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-information: #3B82F6;
+  --color-pending: #FBBF24;
 }
 
+@theme static {
+  --font-sans: var(--font-family);
+  --font-heading: var(--font-family);
+  --font-description: var(--font-family);
+  --font-button: var(--font-family);
+  --font-body: var(--font-family);
+}
+
+:root {
+  /* Typography presets used by the landing panel font configuration */
+  --font-scale-xs: 0.85;
+  --font-scale-sm: 0.92;
+  --font-scale-md: 1;
+  --font-scale-lg: 1.12;
+  --font-scale-xl: 1.25;
+
+  /* Titles */
+  --font-size-title-hero: calc(clamp(1.85rem, min(7.6vw, 11svh), 8rem) * var(--title-scale));
+  --font-size-title-hero-compact: calc(min(5.3vw, 8svh) * var(--title-scale));
+  --font-size-title-brand: calc(clamp(2.9rem, 19.5vw, 21vw) * var(--title-scale));
+  --font-size-title-section: calc(1.875rem * var(--title-scale));
+  --font-size-title-card: calc(1.125rem * var(--title-scale));
+
+  /* Descriptions */
+  --font-size-desc-section: calc(1rem * var(--description-scale));
+  --font-size-desc-card: calc(0.875rem * var(--description-scale));
+  --font-size-desc-caption: calc(0.75rem * var(--description-scale));
+
+  /* Buttons */
+  --font-size-button-sm: calc(0.75rem * var(--button-scale));
+  --font-size-button-md: calc(0.875rem * var(--button-scale));
+  --font-size-button-lg: calc(1rem * var(--button-scale));
+
+  /* Body text */
+  --font-size-text-body: calc(1rem * var(--text-scale));
+  --font-size-text-nav: calc(0.875rem * var(--text-scale));
+  --font-size-text-caption: calc(0.75rem * var(--text-scale));
+
+  /* Light mode */
+  --background: #F7F8F4;
+  --sidebar: var(--color-dark-forest);
+  --card: var(--color-white);
+  --card-hover: var(--card);
+  --primary-button: var(--color-deep-emerald);
+  --button-hover: var(--color-dark-forest);
+  --heading: #102A22;
+  --body-text: #374151;
+  --secondary-text: #66756F;
+  --border: #DDE7E2;
+  --active-menu: var(--color-bright-emerald);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--color-dark-forest), #006B50);
+  --gradient-button: linear-gradient(90deg, var(--color-dark-forest), var(--color-emerald));
+  --gradient-dark-background: linear-gradient(135deg, #002D20, #0D100F);
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #0D100F;
+  --sidebar: #151A18;
+  --card: #191F1C;
+  --card-hover: #222B27;
+  --primary-button: var(--color-bright-emerald);
+  --button-hover: #00D49A;
+  --heading: var(--color-white);
+  --body-text: #D1D5DB;
+  --secondary-text: #9CAFA6;
+  --border: #2A3530;
+}
+
+:root,
+.dark,
+[data-theme="dark"] {
+  --foreground: var(--body-text);
+}
+
+/* Tailwind v4 theme mapping */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-primary: var(--primary-button);
+  --color-primary-button: var(--primary-button);
+  --color-button-hover: var(--button-hover);
+  --color-heading: var(--heading);
+  --color-body-text: var(--body-text);
+  --color-secondary-text: var(--secondary-text);
+  --color-border: var(--border);
+  --color-active-menu: var(--active-menu);
+  --background-image-primary-gradient: var(--gradient-primary);
+  --background-image-button-gradient: var(--gradient-button);
+  --background-image-dark-background-gradient: var(--gradient-dark-background);
+
+  /* Resolve the scale on the element using the utility. */
+  --text-xs: calc(0.75rem * var(--type-scale, 1));
+  --text-sm: calc(0.875rem * var(--type-scale, 1));
+  --text-md: calc(1rem * var(--type-scale, 1));
+  --text-base: calc(1rem * var(--type-scale, 1));
+  --text-lg: calc(1.125rem * var(--type-scale, 1));
+  --text-xl: calc(1.25rem * var(--type-scale, 1));
+  --text-2xl: calc(1.5rem * var(--type-scale, 1));
+  --text-3xl: calc(1.875rem * var(--type-scale, 1));
+  --text-4xl: calc(2.25rem * var(--type-scale, 1));
+  --text-5xl: calc(3rem * var(--type-scale, 1));
+  --text-6xl: calc(3.75rem * var(--type-scale, 1));
+  --text-7xl: calc(4.5rem * var(--type-scale, 1));
+  --text-8xl: calc(6rem * var(--type-scale, 1));
+  --text-9xl: calc(8rem * var(--type-scale, 1));
+  --text-md--line-height: 1.5;
+  --text-micro: calc(0.625rem * var(--type-scale, 1));
+  --text-review: calc(0.65625rem * var(--type-scale, 1));
+  --text-small: calc(0.8125rem * var(--type-scale, 1));
+  --text-label: calc(0.6875rem * var(--type-scale, 1));
+  --text-title-hero: var(--font-size-title-hero);
+  --text-title-hero-compact: var(--font-size-title-hero-compact);
+  --text-title-brand: var(--font-size-title-brand);
+  --text-title-section: var(--font-size-title-section);
+  --text-title-card: var(--font-size-title-card);
+  --text-desc-section: var(--font-size-desc-section);
+  --text-desc-card: var(--font-size-desc-card);
+  --text-desc-caption: var(--font-size-desc-caption);
+  --text-button-sm: var(--font-size-button-sm);
+  --text-button-md: var(--font-size-button-md);
+  --text-button-lg: var(--font-size-button-lg);
+  --text-body: var(--font-size-text-body);
+  --text-nav: var(--font-size-text-nav);
+  --text-caption: var(--font-size-text-caption);
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: #f3f7f4;
-  color: #0f1a14;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background:
-    radial-gradient(circle at 12% 10%, rgba(163, 230, 53, 0.14), transparent 36%),
-    radial-gradient(circle at 88% 18%, rgba(22, 163, 74, 0.12), transparent 40%),
-    radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.08), transparent 48%),
-    #f3f7f4;
-  color: #0f1a14;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  body {
+    --type-scale: var(--text-scale);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(163, 230, 53, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(22, 163, 74, 0.12), transparent 40%),
+      radial-gradient(circle at 50% 60%, rgba(56, 189, 248, 0.08), transparent 48%),
+      var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--font-size-text-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    --type-scale: var(--title-scale);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  h1, h2 {
+    color: var(--heading);
+  }
+
+  p {
+    --type-scale: var(--description-scale);
+    font-family: var(--font-description);
+    font-size: var(--font-size-desc-section);
+  }
+
+  button, a.inline-flex, a[role="button"] {
+    --type-scale: var(--button-scale);
+    font-family: var(--font-button);
+  }
+
+  ::selection {
+    background-color: var(--color-soft-mint);
+    color: var(--color-dark-forest);
+  }
 }
 
 /* iPhone-style Liquid Glass surfaces */
@@ -112,3 +283,99 @@ header.over-court > nav > a:first-child span:last-child {
 header.over-court > nav > button:not(:hover),
 header.over-court > nav > div > a.font-medium:not(:hover) { color: #f5f4ee; }
 [data-serve] section > div:last-child { border-color: #ffffff40; }
+
+/* CRM authentication card */
+.crm-auth {
+  --login-panel: polygon(38% 0, 100% 0, 100% 100%, 89% 100%, 38% 0);
+  --register-panel: polygon(0 0, 58% 0, 58% 0, 10% 100%, 0 100%);
+}
+
+.crm-auth input:is(:autofill, :-webkit-autofill) {
+  box-shadow: inset 0 0 0 100px var(--color-white);
+  -webkit-text-fill-color: var(--heading);
+  caret-color: var(--heading);
+}
+
+.crm-auth > :is(form:first-of-type, aside:last-of-type) { --exit: -85%; }
+.crm-auth > :is(form:last-of-type, aside:first-of-type) { --exit: 85%; }
+.crm-auth > aside { pointer-events: none; }
+.crm-auth > form > div > :first-child { --step: 2; }
+.crm-auth > form > div > :nth-child(2) { --step: 3; }
+.crm-auth > form > div > :nth-child(3) { --step: 4; }
+.crm-auth > form > button { --step: 5; }
+.crm-auth > form > p:not(:first-child) { --step: 6; }
+.crm-auth > :is(form, aside) > h1,
+.crm-auth > aside > h2 { --step: 1; }
+.crm-auth > aside > p { --step: 2; }
+
+.crm-auth > :is(form, aside)[inert] > :not(div),
+.crm-auth > form[inert] > div > * {
+  opacity: 0;
+  transform: translateX(var(--exit));
+  filter: blur(4px);
+}
+
+@media (width >= 48rem) {
+  .crm-sweep { clip-path: var(--login-panel); }
+  .crm-auth[data-register="true"] .crm-sweep { clip-path: var(--register-panel); }
+  .crm-corner {
+    clip-path: polygon(90% 100%, 100% 79%, 100% 100%);
+    transform: translateX(11%);
+  }
+  .crm-auth[data-register="true"] .crm-corner { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crm-auth > :is(form, aside) > :not(div),
+  .crm-auth > form > div > * {
+    transition-property: transform, opacity, filter;
+    transition-duration: 480ms;
+    transition-timing-function: cubic-bezier(.22, .8, .25, 1);
+    transition-delay: calc(810ms + var(--step, 0) * 48ms);
+  }
+
+  .crm-auth > :is(form, aside)[inert] > :not(div),
+  .crm-auth > form[inert] > div > * {
+    transition-duration: 330ms;
+    transition-delay: calc(var(--step, 0) * 30ms);
+    transition-timing-function: cubic-bezier(.55, 0, .85, .5);
+  }
+
+  @media (width >= 48rem) {
+    .crm-auth[data-motion] .crm-sweep {
+      animation: crm-register 850ms linear 150ms both;
+    }
+    .crm-auth[data-motion="back"] .crm-sweep {
+      animation-name: crm-login;
+    }
+    .crm-auth .crm-corner { transition: transform 350ms 180ms ease-in-out; }
+    .crm-auth[data-register="true"] .crm-corner { transition-delay: 820ms; }
+  }
+
+  @media (width < 48rem) {
+    .crm-auth > :is(form, aside):not([inert]) > :not(div),
+    .crm-auth > form:not([inert]) > div > * {
+      transition-delay: calc(350ms + var(--step, 0) * 35ms);
+    }
+  }
+}
+
+@keyframes crm-register {
+  0% { clip-path: var(--login-panel); animation-timing-function: ease-in; }
+  25% { clip-path: polygon(28% 0, 100% 0, 100% 100%, 85% 100%, 28% 0); }
+  43% { clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%, 0 80%); }
+  50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 100%); }
+  65% { clip-path: polygon(0 0, 100% 0, 100% 76%, 12% 100%, 0 100%); }
+  78% { clip-path: polygon(0 0, 100% 0, 100% 0, 11% 100%, 0 100%); animation-timing-function: ease-out; }
+  100% { clip-path: var(--register-panel); }
+}
+
+@keyframes crm-login {
+  0% { clip-path: var(--register-panel); animation-timing-function: ease-in; }
+  22% { clip-path: polygon(0 0, 100% 0, 100% 0, 11% 100%, 0 100%); }
+  35% { clip-path: polygon(0 0, 100% 0, 100% 76%, 12% 100%, 0 100%); }
+  50% { clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 100%); }
+  57% { clip-path: polygon(0 0, 100% 0, 100% 100%, 45% 100%, 0 80%); }
+  75% { clip-path: polygon(28% 0, 100% 0, 100% 100%, 85% 100%, 28% 0); animation-timing-function: ease-out; }
+  100% { clip-path: var(--login-panel); }
+}

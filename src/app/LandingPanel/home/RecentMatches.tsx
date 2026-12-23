@@ -26,7 +26,7 @@ export default function RecentMatches() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         {/* Notice Board Heading */}
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#d5e0d9] bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#16a34a]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#d5e0d9] bg-white px-3.5 py-1 text-label font-semibold uppercase tracking-[0.2em] text-[#16a34a]">
             <span className="size-1.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
             {matchBoard.eyebrow}
           </span>
@@ -98,11 +98,11 @@ export default function RecentMatches() {
               <h3 className="text-sm font-bold text-[#2b2116] sm:text-base">
                 {matchBoard.boardTitle}
               </h3>
-              <span className="rounded-full bg-[#dfd3ba] px-2.5 py-0.5 text-[11px] font-semibold text-[#5c4932]">
+              <span className="rounded-full bg-[#dfd3ba] px-2.5 py-0.5 text-label font-semibold text-[#5c4932]">
                 {visibleMatches.length} {matchBoard.countLabel}
               </span>
             </div>
-            <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-semibold text-[#5c4932]">
+            <span className="rounded-full bg-white/75 px-3 py-1 text-label font-semibold text-[#5c4932]">
               {matchBoard.preview}
             </span>
           </div>
@@ -131,11 +131,11 @@ export default function RecentMatches() {
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <span
-                          className={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${theme.badge}`}
+                          className={`rounded-md px-2 py-0.5 text-micro font-bold uppercase tracking-wider ${theme.badge}`}
                         >
                           {match.sport}
                         </span>
-                        <span className="text-[11px] font-semibold text-[#5c4932]">
+                        <span className="text-label font-semibold text-[#5c4932]">
                           {match.status}
                         </span>
                       </div>

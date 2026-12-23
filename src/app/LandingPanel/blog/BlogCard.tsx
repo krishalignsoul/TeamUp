@@ -31,7 +31,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             <span aria-hidden="true">&bull;</span>
             <span>{post.readTime}</span>
           </div>
-          <h2 className="mt-2 text-[20px] font-bold leading-snug text-[#0f1a14]">
+          <h2 className="mt-2 text-xl font-bold leading-snug text-[#0f1a14]">
             {post.title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4b6355]">

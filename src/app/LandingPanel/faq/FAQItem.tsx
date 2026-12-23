@@ -27,7 +27,7 @@ export default function FAQItem({ item, isOpen, onToggle }: FAQItemProps) {
           className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus:outline-none focus-visible:rounded-[20px] focus-visible:ring-2 focus-visible:ring-[#16a34a]"
         >
           <div className="space-y-1">
-            <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#16a34a]">
+            <span className="inline-block text-label font-semibold uppercase tracking-wider text-[#16a34a]">
               {item.category}
             </span>
             <span className="block text-base font-bold text-[#0f1a14] sm:text-lg">
