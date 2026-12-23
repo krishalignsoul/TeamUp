@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import BlogDetails from "@/components/LandingPanel/Section/Blog/BlogDetails";
-import { BLOG_POSTS } from "@/constants/data/LandingPanel/blogs";
+import BlogDetails from "@/app/LandingPanel/blog/BlogDetails";
+import { BLOG_POSTS } from "@/content/LandingPanel/Blog/blogs";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;

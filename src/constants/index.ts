@@ -1,2 +1,2 @@
-export { ASSETS } from "./routes/LandingPanel/assets";
-export { LANDING_ROUTES } from "./routes/LandingPanel/routes";
+export { ASSETS } from "./assets";
+export { LANDING_ROUTES, ROUTES } from "./routes";

@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { fontClassName } from "@/lib/fonts";
+import { siteConfig } from "@/config/landingpanel/site.config";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "TeamUp — Find Your Game. Book the Turf. Play Tonight.",
-  description:
-    "Book turfs, jump into random matches, or enter tournaments — solo or with your whole squad on TeamUp.",
-};
+export const metadata: Metadata = siteConfig;
 
 export default function RootLayout({
   children,
@@ -19,7 +11,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${fontClassName} h-full`}>
       <body className="min-h-full flex flex-col text-[#0f1a14] selection:bg-[#a3e635]/40 selection:text-[#0b1f14]">
         {children}
       </body>
