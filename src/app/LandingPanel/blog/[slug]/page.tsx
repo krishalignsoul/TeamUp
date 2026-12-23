@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogDetails from "@/app/LandingPanel/blog/BlogDetails";
-import { BLOG_POSTS } from "@/content/LandingPanel/Blog/blogs";
+import { BLOG_POSTS, blogContent } from "@/content/LandingPanel/Blog/blogs";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -16,11 +16,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const post = BLOG_POSTS.find((item) => item.slug === slug);
 
   if (!post) {
-    return { title: "Article Not Found — TeamUp" };
+    return { title: blogContent.notFound };
   }
 
   return {
-    title: `${post.title} — TeamUp Blog`,
+    title: `${post.title} — ${blogContent.articleSuffix}`,
     description: post.shortDescription,
   };
 }

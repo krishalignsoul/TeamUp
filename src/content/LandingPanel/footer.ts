@@ -1,3 +1,4 @@
+import { ASSETS } from "@/constants/assets";
 import type { SocialLinkItem } from "@/content/LandingPanel/landing.types";
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [
@@ -14,3 +15,19 @@ export const SOCIAL_LINKS: SocialLinkItem[] = [
     statusLabel: "Unavailable (Placeholder)",
   },
 ];
+
+export const footerContent = {
+  logo: ASSETS.BRAND.MARK,
+  year: 2026,
+  wordmark: "TEAMUP",
+  logoAlt: "TeamUp logo",
+  brand: "TeamUp",
+  headingFirstLine: "Where Players Meet,",
+  headingSecondLine: "Games Begin.",
+  description: "Find your game, book local turfs, and play with your squad.",
+  platform: "Platform",
+  company: "Company",
+  connect: "Connect",
+  copyright: "TeamUp. All rights reserved.",
+  tagline: "Sports Partner Finder & Turf Discovery",
+} as const;

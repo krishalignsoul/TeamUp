@@ -71,3 +71,11 @@ export const FEATURED_TURFS: TurfItem[] = [
     surfaceType: "50mm Pro Shock-Pad Artificial Turf",
   },
 ];
+
+export const turfBooking = {
+  eyebrow: "05 / Play reservations",
+  titleFirstLine: "Choose your",
+  titleSecondLine: "court.",
+  description: "Select a venue to preview its sports, facilities and hourly rate.",
+  rateUnit: "/ hour",
+} as const;

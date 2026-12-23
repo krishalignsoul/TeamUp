@@ -38,3 +38,9 @@ export const FEATURE_MILESTONES = [
     href: ROUTES.squadUp,
   },
 ];
+
+export const introduction = {
+  eyebrow: "Platform Overview",
+  title: "Everything You Need to Play",
+  description: "How TeamUp simplifies finding local turfs, joining open matches, competing in tournaments, and coordinating with your squad.",
+} as const;

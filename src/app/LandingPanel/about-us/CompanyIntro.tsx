@@ -1,4 +1,4 @@
-import { ABOUT_INTRO } from "@/content/LandingPanel/About/companyIntro";
+import { ABOUT_INTRO, introLabels } from "@/content/LandingPanel/About/companyIntro";
 
 export default function CompanyIntro() {
   return (
@@ -18,9 +18,9 @@ export default function CompanyIntro() {
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <div className="rounded-[24px] border border-[#e3e8e4] bg-white p-6 sm:p-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-            Our Mission
+            {introLabels.missionLabel}
           </span>
-          <h2 className="mt-2 text-xl font-bold text-[#0f1a14]">Connecting Players &amp; Venues</h2>
+          <h2 className="mt-2 text-xl font-bold text-[#0f1a14]">{introLabels.missionTitle}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4b6355] sm:text-base">
             {ABOUT_INTRO.mission}
           </p>
@@ -28,9 +28,9 @@ export default function CompanyIntro() {
 
         <div className="rounded-[24px] border border-[#e3e8e4] bg-white p-6 sm:p-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#2563eb]">
-            Our Vision
+            {introLabels.visionLabel}
           </span>
-          <h2 className="mt-2 text-xl font-bold text-[#0f1a14]">Every Neighborhood Active</h2>
+          <h2 className="mt-2 text-xl font-bold text-[#0f1a14]">{introLabels.visionTitle}</h2>
           <p className="mt-3 text-sm leading-relaxed text-[#4b6355] sm:text-base">
             {ABOUT_INTRO.vision}
           </p>

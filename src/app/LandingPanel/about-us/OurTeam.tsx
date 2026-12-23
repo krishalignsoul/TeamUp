@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { TEAM_MEMBERS } from "@/content/LandingPanel/About/ourTeam";
+import { TEAM_MEMBERS, teamSection } from "@/content/LandingPanel/About/ourTeam";
 
 export default function OurTeam() {
   return (
@@ -8,18 +8,20 @@ export default function OurTeam() {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-              People Behind the Project
+              {teamSection.eyebrow}
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-              Our Team
+              {teamSection.title}
             </h2>
             <p className="mt-3 text-sm text-[#4b6355] sm:text-base">
-              Editable placeholder profiles until actual team photos and bios are added.
+              {teamSection.description}
             </p>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-[#e3e8e4] bg-[#f6f8f5] px-3.5 py-1 text-xs font-semibold text-[#4b6355]">
-            Placeholder Team Profiles
-          </span>
+          {TEAM_MEMBERS.some((member) => member.isPlaceholder) && (
+            <span className="inline-flex w-fit items-center rounded-full border border-[#e3e8e4] bg-[#f6f8f5] px-3.5 py-1 text-xs font-semibold text-[#4b6355]">
+              {teamSection.placeholder}
+            </span>
+          )}
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

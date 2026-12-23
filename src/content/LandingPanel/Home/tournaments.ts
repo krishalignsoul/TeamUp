@@ -36,3 +36,10 @@ export const UPCOMING_TOURNAMENTS: TournamentItem[] = [
     imageUrl: ASSETS.TURFS.SMASHHUB_INDOOR,
   },
 ];
+
+export const tournamentSection = {
+  eyebrow: "Matchday Calendar",
+  title: "Upcoming Tournaments",
+  description: "Local knockout cups and weekend leagues for amateur squads.",
+  entry: "Entry:",
+} as const;

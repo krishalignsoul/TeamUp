@@ -44,3 +44,17 @@ export const FAQ_ITEMS: FAQItemData[] = [
       "When live bookings are enabled, cancellations and refunds will follow clear, turf-specific notice windows (for example, full or partial credits for cancellations made well before kickoff, and weather-related rescheduling support). Exact policy terms will be shown before any booking confirmation.",
   },
 ];
+
+export const faqContent = {
+  title: "Frequently Asked Questions",
+  description: "Answers to common questions about TeamUp, joining matches, turf discovery, and tournaments.",
+  ctaTitle: "Want to explore the showcase?",
+  ctaDescription: "Head back to the TeamUp Home page to preview matches, turfs, tournaments, and reviews.",
+  home: "Back to Home",
+} as const;
+
+export const pageMetadata = {
+  title: "FAQ — TeamUp",
+  description:
+    "Frequently asked questions about TeamUp, joining matches, turf booking, tournaments, payments, and cancellations.",
+} as const;

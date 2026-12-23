@@ -1,5 +1,1 @@
-export const siteConfig = {
-  title: "TeamUp — Find Your Game. Book the Turf. Play Tonight.",
-  description:
-    "Book turfs, jump into random matches, or enter tournaments — solo or with your whole squad on TeamUp.",
-} as const;
+export { siteMetadata as siteConfig } from "@/content/LandingPanel";

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/LandingPanel/Auth/signup";
 import SignUpForm from "./SignUpForm";
 
-export const metadata: Metadata = {
-  title: "Sign Up — TeamUp",
-  description: "Static Sign Up UI preview for TeamUp.",
-};
+export const metadata: Metadata = pageMetadata;
 
 export default function SignUpPage() {
   return <SignUpForm />;

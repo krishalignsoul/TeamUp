@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { networkContent } from "@/content/LandingPanel";
 
 export function NoInternetBanner() {
   const [isOffline, setIsOffline] = useState(false);
@@ -23,7 +24,7 @@ export function NoInternetBanner() {
       role="status"
       className="bg-amber-500 px-4 py-2 text-center text-xs font-semibold text-[#0b1f14]"
     >
-      You appear to be offline. Some features may be unavailable until your connection returns.
+      {networkContent.offline}
     </div>
   );
 }

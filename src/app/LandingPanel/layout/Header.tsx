@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EyeButton } from "@/components/Button/EyeButton";
-import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
 import { headerContent } from "@/content/LandingPanel";
 import { CENTER_LINKS } from "@/config/landingpanel/navigation.config";
@@ -75,7 +74,8 @@ export default function Header() {
   return (
     <header className="sticky top-3 z-50 px-4 sm:px-6 lg:px-8">
       <nav
-        aria-label="Primary Navigation"
+        data-primary-navigation=""
+        aria-label={headerContent.navigation}
         className="liquid-glass mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full px-4 sm:px-6"
       >
         {/* Left: TeamUp Brand */}
@@ -87,7 +87,7 @@ export default function Header() {
         >
           <span className="flex size-9 items-center justify-center rounded-xl bg-white p-0.5 shadow-sm ring-1 ring-black/5">
             <Image
-              src={ASSETS.BRAND.MARK}
+              src={headerContent.logo}
               alt={headerContent.logoAlt}
               width={32}
               height={32}
@@ -162,14 +162,14 @@ export default function Header() {
         {/* Right: Login & Sign Up EyeButtons */}
         <div className="hidden items-center gap-2.5 lg:flex">
           <EyeButton
-            label="Log in"
+            label={headerContent.login}
             href={ROUTES.login}
             variant="outline"
             ariaCurrent={isRouteActive(ROUTES.login) ? "page" : undefined}
             className="!border-[#d5ddd7] !bg-white !text-[#0f1a14] hover:!border-[#0b1f14]"
           />
           <EyeButton
-            label="Sign up"
+            label={headerContent.signup}
             href={ROUTES.signup}
             variant="primary"
             ariaCurrent={isRouteActive(ROUTES.signup) ? "page" : undefined}
@@ -223,14 +223,14 @@ export default function Header() {
             })}
             <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-[#e3e8e4] pt-3">
               <EyeButton
-                label="Log in"
+                label={headerContent.login}
                 href={ROUTES.login}
                 variant="outline"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full !border-[#d5ddd7] !bg-white py-2.5 !text-[#0f1a14]"
               />
               <EyeButton
-                label="Sign up"
+                label={headerContent.signup}
                 href={ROUTES.signup}
                 variant="primary"
                 onClick={() => setMobileMenuOpen(false)}

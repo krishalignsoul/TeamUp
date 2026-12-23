@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import type { BlogPost } from "@/content/LandingPanel/landing.types";
+import { blogContent } from "@/content/LandingPanel/Blog/blogs";
 
 interface BlogCardProps {
   post: BlogPost;
@@ -43,7 +44,7 @@ export default function BlogCard({ post }: BlogCardProps) {
             href={ROUTES.blogDetails(post.slug)}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#16a34a] transition-colors hover:text-[#15803d]"
           >
-            Read More &rarr;
+            {blogContent.readMore}
           </Link>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { ROUTES } from "@/constants/routes";
 import styles from "./PadelHero.module.css";
+import { padelHero } from "@/content/LandingPanel/Home/hero";
 
 const head = "M200 14 C70 14 16 78 18 194 C20 315 104 418 164 483 L175 530 H225 L236 483 C296 418 380 315 382 194 C384 78 330 14 200 14Z";
 const bridge = "M126 384 Q200 410 274 384 Q292 382 278 403 L212 474 Q200 485 188 474 L122 403 Q108 382 126 384Z";
@@ -48,7 +49,7 @@ function Racket() {
         <path d={head} fill="url(#weave)" stroke="url(#rim)" strokeWidth="17"/>
         <path d={holes} fill="none" stroke="#ccc" opacity=".42" strokeWidth="2"/>
         <path d={bridge} fill="none" stroke="url(#rim)" strokeWidth="9"/>
-        <text x="200" y="48" textAnchor="middle" fill="#ecebe3" fontSize="16" letterSpacing="4">TEAMUP</text>
+        <text x="200" y="48" textAnchor="middle" fill="#ecebe3" fontSize="16" letterSpacing="4">{padelHero.wordmark}</text>
       </g>
     </svg>
   );
@@ -84,7 +85,7 @@ export default function PadelHero() {
       const update = () => {
         const range = root.offsetHeight - root.firstElementChild!.clientHeight;
         const progress = gsap.utils.clamp(0,1,-root.getBoundingClientRect().top / range);
-        chapter.textContent = progress < .34 ? "01   The first serve" : "02   The court";
+        chapter.textContent = progress < .34 ? padelHero.firstChapter : padelHero.secondChapter;
         gsap.to(serve, { progress, duration: .18, overwrite: true });
       };
       update();
@@ -94,17 +95,17 @@ export default function PadelHero() {
         window.removeEventListener("scroll",update);
         window.removeEventListener("resize",update);
         gsap.killTweensOf(serve);
-        chapter.textContent = "01   The first serve";
+        chapter.textContent = padelHero.firstChapter;
       };
     });
     return () => media.revert();
   }, []);
 
   return (
-    <section ref={track} className={styles.track} aria-label="TeamUp">
+    <section ref={track} className={styles.track} aria-label={padelHero.brand}>
       <div className={styles.stage}>
         <Court />
-        <h1>TEAMUP</h1>
+        <h1>{padelHero.wordmark}</h1>
         <div data-art="" className={styles.art} aria-hidden="true">
           <div data-swing="" className={styles.swing}><Racket /></div>
           <div data-flight="" className={styles.flight}>
@@ -124,16 +125,16 @@ export default function PadelHero() {
           </div>
         </div>
         <div data-caption="" className={styles.caption}>
-          <small>TeamUp / Sports &amp; community</small>
-          <p>A better way to play.</p>
-          <Link href={ROUTES.turfBooking}>Book a turf ↗</Link>
-          <Link href={ROUTES.recentMatches}>Find a match ↗</Link>
+          <small>{padelHero.eyebrow}</small>
+          <p>{padelHero.tagline}</p>
+          <Link href={ROUTES.turfBooking}>{padelHero.book}</Link>
+          <Link href={ROUTES.recentMatches}>{padelHero.find}</Link>
         </div>
         <div className={styles.rail}>
           <i data-progress="" />
-          <span data-chapter="">01 &nbsp; The first serve</span>
-          <span>Scroll to explore ↓</span>
-          <a href="#introduction">Skip introduction</a>
+          <span data-chapter="">{padelHero.firstServe}</span>
+          <span>{padelHero.scroll}</span>
+          <a href="#introduction">{padelHero.skip}</a>
         </div>
       </div>
     </section>

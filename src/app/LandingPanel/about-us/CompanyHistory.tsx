@@ -1,4 +1,4 @@
-import { COMPANY_HISTORY } from "@/content/LandingPanel/About/companyHistory";
+import { COMPANY_HISTORY, historySection } from "@/content/LandingPanel/About/companyHistory";
 
 export default function CompanyHistory() {
   return (
@@ -6,14 +6,13 @@ export default function CompanyHistory() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="mb-12">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-            Journey &amp; Roadmap
+            {historySection.eyebrow}
           </span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-            Company History
+            {historySection.title}
           </h2>
           <p className="mt-3 text-sm text-[#4b6355] sm:text-base">
-            How the TeamUp idea started, the coordination challenges it aims to solve, our
-            development journey, and future goals (editable placeholder milestones).
+            {historySection.description}
           </p>
         </div>
 

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import GlassShatterOverlay from "./GlassShatterOverlay";
 import HeroSceneCanvas from "./HeroSceneCanvas";
 import { ROUTES } from "@/constants/routes";
+import { openingBanner } from "@/content/LandingPanel/Home/openingBanner";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -18,11 +19,11 @@ function formatTimecode(progress: number): string {
 }
 
 function getCameraLabel(progress: number): string {
-  if (progress < 0.22) return "CAM A · TURF 1 · 4K · 120";
-  if (progress < 0.43) return "CAM B · TURF 1 · 4K · 120";
-  if (progress < 0.63) return "CAM C · GOALMOUTH · 4K · 120";
-  if (progress < 0.91) return "CAM D · HOME PLATE · 4K · 120";
-  return "CAM D · IMPACT · 4K · 120";
+  if (progress < 0.22) return openingBanner.cameraA;
+  if (progress < 0.43) return openingBanner.cameraB;
+  if (progress < 0.63) return openingBanner.cameraC;
+  if (progress < 0.91) return openingBanner.cameraD;
+  return openingBanner.cameraImpact;
 }
 
 export default function OpeningBanner() {
@@ -262,26 +263,26 @@ export default function OpeningBanner() {
         <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#d9f99d] backdrop-blur-md">
             <span className="size-1.5 rounded-full bg-[#a3e635]" aria-hidden="true" />
-            Turf &bull; Matches &bull; Lights Till 1 AM
+            {openingBanner.eyebrow}
           </span>
           <h1 className="mt-6 text-5xl font-black uppercase tracking-[-0.04em] text-white sm:text-7xl">
-            Team <span className="text-[#a3e635]">Up</span>
+            {openingBanner.brandStart} <span className="text-[#a3e635]">{openingBanner.brandEnd}</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-[#e3eee7] sm:text-lg">
-            Find your teammates, join open matches, and book your favourite turf.
+            {openingBanner.description}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href={ROUTES.turfBooking}
               className="liquid-gloss-btn rounded-full bg-[#a3e635] px-7 py-3.5 text-sm font-bold text-[#07140d] transition-transform hover:-translate-y-0.5 hover:bg-[#bef264]"
             >
-              Browse Turfs
+              {openingBanner.browse}
             </Link>
             <Link
               href={ROUTES.recentMatches}
               className="rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#a3e635]"
             >
-              Explore Matches
+              {openingBanner.explore}
             </Link>
           </div>
         </div>
@@ -295,7 +296,7 @@ export default function OpeningBanner() {
         ref={stageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        aria-label="TeamUp Interactive Hero"
+        aria-label={openingBanner.ariaLabel}
         className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#04090d] will-change-transform"
       >
         {/* Pure Night Stadium Floodlight Gradient Sky (No flat turf photo) */}
@@ -324,11 +325,11 @@ export default function OpeningBanner() {
           <div ref={topTitleRef} className="flex flex-col items-center will-change-transform">
             <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#d9f99d] backdrop-blur-md sm:text-[11px]">
               <span className="size-1.5 rounded-full bg-[#a3e635]" aria-hidden="true" />
-              Turf &bull; Matches &bull; Lights Till 1 AM
+              {openingBanner.eyebrow}
             </span>
 
             <h1 className="select-none text-[clamp(4.5rem,17vw,10.5rem)] font-black uppercase leading-[0.82] tracking-[-0.055em] text-white/95 drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
-              TEAM
+              {openingBanner.titleStart}
             </h1>
           </div>
 
@@ -340,11 +341,11 @@ export default function OpeningBanner() {
                 WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.55)",
               }}
             >
-              UP
+              {openingBanner.titleEnd}
             </span>
 
             <p className="mt-4 max-w-lg text-sm font-medium leading-relaxed text-[#d9e7de] sm:text-base">
-              Six turf formats. Open matches every night. Find your squad, book the lights, and play tonight.
+              {openingBanner.subtitle}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
@@ -352,13 +353,13 @@ export default function OpeningBanner() {
                 href={ROUTES.turfBooking}
                 className="liquid-gloss-btn rounded-full bg-[#a3e635] px-6 py-3 text-xs font-extrabold uppercase tracking-wider text-[#07140d] transition-transform hover:-translate-y-0.5 hover:bg-[#bef264] sm:text-sm"
               >
-                Browse Turfs
+                {openingBanner.browse}
               </Link>
               <Link
                 href={ROUTES.recentMatches}
                 className="rounded-full border border-white/30 bg-black/35 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#a3e635] sm:text-sm"
               >
-                Explore Matches
+                {openingBanner.explore}
               </Link>
             </div>
           </div>
@@ -372,13 +373,13 @@ export default function OpeningBanner() {
         >
           <div className="max-w-xl text-left">
             <span className="inline-block rounded-full border border-[#a3e635]/40 bg-[#07140d]/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-[#a3e635] backdrop-blur-md">
-              01 &middot; Floodlit Pitches
+              {openingBanner.pitchesLabel}
             </span>
             <h2 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
-              FIGHT FOR IT.
+              {openingBanner.pitchesTitle}
             </h2>
             <p className="mt-3 text-sm font-medium text-[#d4e3da] sm:text-base">
-              Six turf fields. Every one lit. Book the pitch and bring your squad.
+              {openingBanner.pitchesDescription}
             </p>
           </div>
         </div>
@@ -391,15 +392,15 @@ export default function OpeningBanner() {
         >
           <div className="max-w-xl text-left">
             <span className="inline-block rounded-full border border-sky-300/40 bg-[#07140d]/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-sky-300 backdrop-blur-md">
-              02 &middot; Open Squads
+              {openingBanner.squadsLabel}
             </span>
             <h2 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
-              NOBODY GIVES
+              {openingBanner.squadsTitle}
               <br />
-              <span className="text-[#a3e635]">IT UP.</span>
+              <span className="text-[#a3e635]">{openingBanner.squadsTitleEnd}</span>
             </h2>
             <p className="mt-3 text-sm font-medium text-[#d4e3da] sm:text-base">
-              Leagues for first-timers through midnight veterans.
+              {openingBanner.squadsDescription}
             </p>
           </div>
         </div>
@@ -412,13 +413,13 @@ export default function OpeningBanner() {
         >
           <div className="max-w-xl text-left">
             <span className="inline-block rounded-full border border-amber-400/45 bg-[#120b07]/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300 backdrop-blur-md">
-              03 &middot; Floodlight Nights
+              {openingBanner.nightsLabel}
             </span>
             <h2 className="mt-3 text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white drop-shadow-[0_8px_24px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
-              FULL COUNT.
+              {openingBanner.nightsTitle}
             </h2>
             <p className="mt-3 text-sm font-medium text-[#f2e2d2] sm:text-base">
-              Bottom of the ninth, lights blazing, every night of the week.
+              {openingBanner.nightsDescription}
             </p>
           </div>
         </div>
@@ -433,20 +434,20 @@ export default function OpeningBanner() {
             <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#a3e635]/40 bg-[#0b1f14]/85 px-3 py-1 font-mono text-[11px] font-semibold text-[#a3e635] backdrop-blur-md">
                 <span className="size-1.5 animate-pulse rounded-full bg-[#a3e635]" />
-                GREENFIELD &middot; 9:00 PM
+                {openingBanner.firstGame}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-                PITCHSIDE &middot; 10:30 PM
+                {openingBanner.secondGame}
               </span>
             </div>
 
             <h2 className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white drop-shadow-[0_12px_32px_rgba(0,0,0,0.85)] sm:text-6xl lg:text-7xl">
-              YOUR GAME IS{" "}
-              <span className="text-[#a3e635]">WAITING.</span>
+              {openingBanner.closingTitle}{" "}
+              <span className="text-[#a3e635]">{openingBanner.closingTitleEnd}</span>
             </h2>
 
             <p className="mx-auto mt-4 max-w-xl text-sm font-medium text-[#dce9e0] sm:text-base">
-              Lock your pitch, fill the final spots in your squad, and step under the lights tonight.
+              {openingBanner.closingDescription}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
@@ -454,13 +455,13 @@ export default function OpeningBanner() {
                 href={ROUTES.turfBooking}
                 className="liquid-gloss-btn rounded-full bg-[#a3e635] px-7 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#07140d] transition-transform hover:-translate-y-0.5 hover:bg-[#bef264] sm:text-sm"
               >
-                Book a Turf
+                {openingBanner.book}
               </Link>
               <Link
                 href={ROUTES.recentMatches}
                 className="rounded-full border border-white/30 bg-[#0b1f14]/75 px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#a3e635] sm:text-sm"
               >
-                Join a Match
+                {openingBanner.join}
               </Link>
             </div>
           </div>
@@ -471,9 +472,9 @@ export default function OpeningBanner() {
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 font-mono text-[10px] tracking-[0.16em] text-white/80 sm:text-[11px]">
             <div className="flex items-center gap-2">
               <span className="size-2 animate-pulse rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)]" />
-              <span className="font-bold text-white">REC</span>
+              <span className="font-bold text-white">{openingBanner.recording}</span>
               <span ref={timecodeRef} className="text-white/75 tabular-nums">
-                00:00:00:00
+                {openingBanner.timecode}
               </span>
             </div>
 
@@ -483,13 +484,13 @@ export default function OpeningBanner() {
               onClick={handleScrollCueClick}
               className="pointer-events-auto inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/85 backdrop-blur-md transition-colors hover:border-[#a3e635] hover:text-[#a3e635]"
             >
-              <span>Scroll to Play</span>
+              <span>{openingBanner.scroll}</span>
               <span aria-hidden="true">&darr;</span>
             </button>
 
             <div className="flex items-center gap-2">
               <span ref={camLabelRef} className="truncate text-right text-white/80">
-                CAM A &middot; TURF 1 &middot; 4K &middot; 120
+                {openingBanner.initialCamera}
               </span>
               <span
                 aria-hidden="true"

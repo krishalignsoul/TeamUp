@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import HalftoneWordmark from "./HalftoneWordmark";
-import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
-import { SOCIAL_LINKS } from "@/content/LandingPanel/footer";
+import { SOCIAL_LINKS, footerContent } from "@/content/LandingPanel/footer";
 import { PLATFORM_LINKS, COMPANY_LINKS } from "@/config/landingpanel/navigation.config";
 
 function SocialIcon({ id }: { id: "instagram" | "twitter" }) {
@@ -24,12 +23,10 @@ function SocialIcon({ id }: { id: "instagram" | "twitter" }) {
 }
 
 export default function Footer() {
-  const currentYear = 2026;
-
   return (
     <footer className="relative overflow-hidden bg-[#0b1f14] text-[#a7c4b1]">
       {/* ReactBits-style Halftone Dot-Matrix Background (takes zero layout space) */}
-      <HalftoneWordmark text="TEAMUP" />
+      <HalftoneWordmark text={footerContent.wordmark} />
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 pb-10 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
@@ -41,29 +38,29 @@ export default function Footer() {
             >
               <span className="flex size-10 items-center justify-center rounded-xl bg-white p-1 shadow-sm">
                 <Image
-                  src={ASSETS.BRAND.MARK}
-                  alt="TeamUp logo"
+                  src={footerContent.logo}
+                  alt={footerContent.logoAlt}
                   width={32}
                   height={32}
                   className="h-8 w-8 object-contain"
                 />
               </span>
-              <span className="text-xl font-bold tracking-tight text-white">TeamUp</span>
+              <span className="text-xl font-bold tracking-tight text-white">{footerContent.brand}</span>
             </Link>
             <h2 className="text-2xl font-bold leading-snug text-white">
-              Where Players Meet,
+              {footerContent.headingFirstLine}
               <br />
-              <span className="text-[#a3e635]">Games Begin.</span>
+              <span className="text-[#a3e635]">{footerContent.headingSecondLine}</span>
             </h2>
             <p className="max-w-xs text-sm leading-relaxed text-[#a7c4b1]">
-              Find your game, book local turfs, and play with your squad.
+              {footerContent.description}
             </p>
           </div>
 
           {/* Platform Links */}
           <div className="md:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Platform
+              {footerContent.platform}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {PLATFORM_LINKS.map((link) => (
@@ -79,7 +76,7 @@ export default function Footer() {
           {/* Company Links */}
           <div className="md:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Company
+              {footerContent.company}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {COMPANY_LINKS.map((link) => (
@@ -95,7 +92,7 @@ export default function Footer() {
           {/* Social */}
           <div className="md:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white/60">
-              Connect
+              {footerContent.connect}
             </h3>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {SOCIAL_LINKS.map((social) =>
@@ -126,8 +123,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#1b3a29] pt-6 text-xs text-[#7fa08b] sm:flex-row sm:items-center">
-          <p>&copy; {currentYear} TeamUp. All rights reserved.</p>
-          <p>Sports Partner Finder &amp; Turf Discovery</p>
+          <p>&copy; {footerContent.year} {footerContent.copyright}</p>
+          <p>{footerContent.tagline}</p>
         </div>
       </div>
     </footer>

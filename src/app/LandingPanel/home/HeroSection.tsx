@@ -7,7 +7,6 @@ import RacketBallCanvas from "./RacketBallCanvas";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ASSETS } from "@/constants/assets";
 import { ROUTES } from "@/constants/routes";
 import { hero } from "@/content/LandingPanel/Home/hero";
 
@@ -70,7 +69,7 @@ export default function HeroSection() {
     if (!track) return;
 
     const header = document
-      .querySelector("nav[aria-label='Primary Navigation']")
+      .querySelector("nav[data-primary-navigation]")
       ?.closest("header");
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -246,8 +245,8 @@ export default function HeroSection() {
     return (
       <section className="relative -mt-16 flex min-h-screen w-full items-center overflow-hidden bg-[#0F100F] px-5 pb-16 pt-28 text-[#F5F4EE] sm:px-12">
         <Image
-          src={ASSETS.TURFS.PITCHSIDE_ROOFTOP}
-          alt="Floodlit sports courts at dusk"
+          src={hero.fallbackImage}
+          alt={hero.imageAlt}
           fill
           priority
           sizes="100vw"
@@ -259,7 +258,7 @@ export default function HeroSection() {
         />
         <div className="relative z-10 mx-auto w-full max-w-6xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D9E83A]">
-            05 / COURT RESERVATIONS
+            {hero.reservationLabel}
           </p>
           <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-[0.96] tracking-[-0.035em] text-[#F5F4EE] sm:text-7xl">
             {hero.title}
@@ -291,7 +290,7 @@ export default function HeroSection() {
       <section
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        aria-label="TeamUp Interactive Hero"
+        aria-label={hero.ariaLabel}
         className="sticky top-0 flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#0F100F] text-[#F5F4EE]"
       >
         {/* Subtle Charcoal Studio Vignette (Beats 01 & 02) */}
@@ -306,7 +305,7 @@ export default function HeroSection() {
           className="pointer-events-none absolute inset-0 z-[2] opacity-0"
         >
           <Image
-            src={ASSETS.HERO.PADEL_DUSK}
+            src={hero.duskImage}
             alt=""
             fill
             unoptimized
@@ -320,9 +319,9 @@ export default function HeroSection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[3] bg-[#101313] opacity-0"
         >
-          <div className="absolute inset-0 scale-110 bg-cover bg-center opacity-45 blur-xl md:hidden" style={{ backgroundImage: `url(${ASSETS.HERO.MULTISPORT_AERIAL})` }} />
+          <div className="absolute inset-0 scale-110 bg-cover bg-center opacity-45 blur-xl md:hidden" style={{ backgroundImage: `url(${hero.aerialImage})` }} />
           <Image
-            src={ASSETS.HERO.MULTISPORT_AERIAL}
+            src={hero.aerialImage}
             alt=""
             fill
             unoptimized
@@ -339,7 +338,7 @@ export default function HeroSection() {
           className="pointer-events-none relative z-10 flex w-full -translate-y-[10svh] items-center justify-center px-4 will-change-transform sm:translate-y-0"
         >
           <span className="select-none text-center text-[clamp(2.9rem,19.5vw,21vw)] font-black uppercase leading-[0.88] tracking-[-0.06em] text-[#DAD7D0]">
-            TEAMUP
+            {hero.wordmark}
           </span>
         </div>
 
@@ -374,17 +373,17 @@ export default function HeroSection() {
         >
           <div className="text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B8C84] sm:text-[11px]">
-              02 / THE FIRST STROKE
+              {hero.strokeLabel}
             </p>
             <h1 className="mt-2.5 text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
-              Every great
+              {hero.strokeFirstLine}
               <br />
-              rally starts
+              {hero.strokeSecondLine}
               <br />
-              somewhere.
+              {hero.strokeThirdLine}
             </h1>
             <p className="mt-3 max-w-[32ch] text-xs leading-snug text-[#A1A19A] sm:text-sm">
-              From the first serve to the final point, padel brings people together.
+              {hero.strokeDescription}
             </p>
           </div>
         </div>
@@ -397,15 +396,15 @@ export default function HeroSection() {
         >
           <div className="text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-[11px]">
-              03 / ENTER THE COURT
+              {hero.courtLabel}
             </p>
             <h2 className="mt-2.5 text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
-              Made for
+              {hero.courtFirstLine}
               <br />
-              the game.
+              {hero.courtSecondLine}
             </h2>
             <p className="mt-3 max-w-[32ch] text-xs leading-snug text-[#D4D4CE] sm:text-sm">
-              Floodlit courts and open matches for first-time players and regulars alike.
+              {hero.courtDescription}
             </p>
           </div>
         </div>
@@ -419,12 +418,10 @@ export default function HeroSection() {
         >
           <div className="text-left">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#d5d5ca] sm:text-[11px]">
-              04 / THE CLUB GROUNDS
+              {hero.groundsLabel}
             </p>
-            <h2 className="mt-2.5 text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
-              Your court
-              <br />
-              is waiting.
+            <h2 className="mt-2.5 max-w-[10ch] text-balance text-[clamp(1.85rem,min(7.6vw,11svh),8rem)] font-medium leading-[0.98] tracking-[-0.065em] text-[#F5F4EE]">
+              {hero.title}
             </h2>
             <p className="mt-3 max-w-[32ch] text-xs leading-snug text-[#D4D4CE] sm:text-sm">
               {hero.description}

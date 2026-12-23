@@ -5,6 +5,7 @@ import { ROUTES } from "@/constants/routes";
 import Link from "next/link";
 import { useState } from "react";
 import { EMAIL_REGEX } from "@/lib/utils";
+import { login } from "@/content/LandingPanel/Auth/login";
 
 interface LoginErrors {
   email?: string;
@@ -22,15 +23,15 @@ export default function LoginForm() {
   const validate = (): LoginErrors => {
     const nextErrors: LoginErrors = {};
     if (!email.trim()) {
-      nextErrors.email = "Email address is required.";
+      nextErrors.email = login.emailRequired;
     } else if (!EMAIL_REGEX.test(email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = login.emailInvalid;
     }
 
     if (!password) {
-      nextErrors.password = "Password is required.";
+      nextErrors.password = login.passwordRequired;
     } else if (password.length < 6) {
-      nextErrors.password = "Password must be at least 6 characters.";
+      nextErrors.password = login.passwordTooShort;
     }
 
     return nextErrors;
@@ -50,14 +51,14 @@ export default function LoginForm() {
     <section className="mx-auto flex max-w-md flex-col justify-center px-5 pb-24 pt-14">
       <div className="liquid-glass rounded-[26px] p-6 sm:p-8">
         <div className="mb-6 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-[#0f1a14]">Log in</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-[#0f1a14]">{login.eyebrow}</h1>
           <p className="mt-2 text-sm text-[#4b6355]">
-            Welcome back to TeamUp.
+            {login.title}
           </p>
         </div>
 
         <div className="mb-6 rounded-[12px] border border-[#e3e8e4] bg-[#f6f8f5] p-3 text-xs leading-relaxed text-[#4b6355]">
-          Demo mode: form validation runs locally without creating a session.
+          {login.demo}
         </div>
 
         {submitted && (
@@ -65,14 +66,14 @@ export default function LoginForm() {
             role="status"
             className="mb-6 rounded-[14px] border border-[#86efac] bg-[#e8f8ee] p-3.5 text-sm font-medium text-[#15803d]"
           >
-            Form validation passed! (Demo mode — no session created.)
+            {login.success}
           </div>
         )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div>
             <label htmlFor="login-email" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              Email Address
+              {login.email}
             </label>
             <input
               id="login-email"
@@ -84,7 +85,7 @@ export default function LoginForm() {
                 if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                 if (submitted) setSubmitted(false);
               }}
-              placeholder="you@example.com"
+              placeholder={login.emailPlaceholder}
               className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
             />
             {errors.email && <p className="mt-1.5 text-xs text-rose-600">{errors.email}</p>}
@@ -92,7 +93,7 @@ export default function LoginForm() {
 
           <div>
             <label htmlFor="login-password" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              Password
+              {login.password}
             </label>
             <div className="relative">
               <input
@@ -105,16 +106,16 @@ export default function LoginForm() {
                   if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
                   if (submitted) setSubmitted(false);
                 }}
-                placeholder="Enter your password"
+                placeholder={login.passwordPlaceholder}
                 className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] py-3 pl-4 pr-16 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-label={showPassword ? login.hidePassword : login.showPassword}
                 className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#6b8576] hover:text-[#16a34a]"
               >
-                {showPassword ? "Hide" : "Show"}
+                {showPassword ? login.hide : login.show}
               </button>
             </div>
             {errors.password && <p className="mt-1.5 text-xs text-rose-600">{errors.password}</p>}
@@ -128,12 +129,12 @@ export default function LoginForm() {
                 onChange={(e) => setRememberMe(e.target.checked)}
                 className="h-4 w-4 rounded border-[#d5ddd7] text-[#16a34a] focus:ring-[#16a34a]"
               />
-              Remember Me
+              {login.remember}
             </label>
           </div>
 
           <EyeButton
-            label="Login"
+            label={login.submit}
             type="submit"
             variant="primary"
             className="w-full py-3"
@@ -141,9 +142,9 @@ export default function LoginForm() {
         </form>
 
         <p className="mt-6 text-center text-sm text-[#4b6355]">
-          Don&apos;t have an account?{" "}
+          {login.signupPrompt}{" "}
           <Link href={ROUTES.signup} className="font-semibold text-[#16a34a] hover:text-[#15803d]">
-            Sign Up
+            {login.signup}
           </Link>
         </p>
       </div>

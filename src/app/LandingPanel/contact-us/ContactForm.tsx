@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/utils";
+import { contactForm } from "@/content/LandingPanel/Contact/contactForm";
 
 interface ContactFormValues {
   fullName: string;
@@ -30,31 +31,31 @@ export default function ContactForm() {
     const nextErrors: ContactFormErrors = {};
 
     if (!data.fullName.trim()) {
-      nextErrors.fullName = "Full name is required.";
+      nextErrors.fullName = contactForm.nameRequired;
     } else if (data.fullName.trim().length < 2) {
-      nextErrors.fullName = "Please enter at least 2 characters.";
+      nextErrors.fullName = contactForm.nameTooShort;
     }
 
     if (!data.email.trim()) {
-      nextErrors.email = "Email address is required.";
+      nextErrors.email = contactForm.emailRequired;
     } else if (!EMAIL_REGEX.test(data.email.trim())) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = contactForm.emailInvalid;
     }
 
     if (!data.phone.trim()) {
-      nextErrors.phone = "Phone number is required.";
+      nextErrors.phone = contactForm.phoneRequired;
     } else if (!PHONE_REGEX.test(data.phone.trim())) {
-      nextErrors.phone = "Please enter a valid phone number (7–15 digits).";
+      nextErrors.phone = contactForm.phoneInvalid;
     }
 
     if (!data.subject.trim()) {
-      nextErrors.subject = "Subject is required.";
+      nextErrors.subject = contactForm.subjectRequired;
     }
 
     if (!data.message.trim()) {
-      nextErrors.message = "Message is required.";
+      nextErrors.message = contactForm.messageRequired;
     } else if (data.message.trim().length < 10) {
-      nextErrors.message = "Message should be at least 10 characters.";
+      nextErrors.message = contactForm.messageTooShort;
     }
 
     return nextErrors;
@@ -85,12 +86,11 @@ export default function ContactForm() {
     <div className="liquid-glass rounded-[26px] p-6 sm:p-8">
       <div className="mb-6">
         <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-          Send a Message
+          {contactForm.eyebrow}
         </span>
-        <h2 className="mt-2 text-2xl font-bold text-[#0f1a14]">Contact Form</h2>
+        <h2 className="mt-2 text-2xl font-bold text-[#0f1a14]">{contactForm.title}</h2>
         <p className="mt-2 text-xs leading-relaxed text-[#4b6355]">
-          <strong>Demonstration Mode:</strong> This static form validates your input on the
-          frontend only. No real emails are sent and no data is stored.
+          <strong>{contactForm.demoLabel}</strong> {contactForm.demoDescription}
         </p>
       </div>
 
@@ -99,22 +99,21 @@ export default function ContactForm() {
           role="status"
           className="mb-6 rounded-[14px] border border-[#86efac] bg-[#e8f8ee] p-4 text-sm font-medium text-[#15803d]"
         >
-          Validation passed! Your message was simulated in demonstration mode (no email was sent
-          or saved).
+          {contactForm.success}
         </div>
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         <div>
           <label htmlFor="contact-fullName" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-            Full Name <span className="text-rose-600">*</span>
+            {contactForm.name} <span className="text-rose-600">*</span>
           </label>
           <input
             id="contact-fullName"
             type="text"
             value={values.fullName}
             onChange={(e) => handleChange("fullName", e.target.value)}
-            placeholder="Enter your full name"
+            placeholder={contactForm.namePlaceholder}
             className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
           />
           {errors.fullName && <p className="mt-1.5 text-xs text-rose-600">{errors.fullName}</p>}
@@ -123,14 +122,14 @@ export default function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="contact-email" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              Email Address <span className="text-rose-600">*</span>
+              {contactForm.email} <span className="text-rose-600">*</span>
             </label>
             <input
               id="contact-email"
               type="email"
               value={values.email}
               onChange={(e) => handleChange("email", e.target.value)}
-              placeholder="you@example.com"
+              placeholder={contactForm.emailPlaceholder}
               className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
             />
             {errors.email && <p className="mt-1.5 text-xs text-rose-600">{errors.email}</p>}
@@ -138,14 +137,14 @@ export default function ContactForm() {
 
           <div>
             <label htmlFor="contact-phone" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              Phone Number <span className="text-rose-600">*</span>
+              {contactForm.phone} <span className="text-rose-600">*</span>
             </label>
             <input
               id="contact-phone"
               type="tel"
               value={values.phone}
               onChange={(e) => handleChange("phone", e.target.value)}
-              placeholder="+91 98765 43210"
+              placeholder={contactForm.phonePlaceholder}
               className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
             />
             {errors.phone && <p className="mt-1.5 text-xs text-rose-600">{errors.phone}</p>}
@@ -154,14 +153,14 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="contact-subject" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-            Subject <span className="text-rose-600">*</span>
+            {contactForm.subject} <span className="text-rose-600">*</span>
           </label>
           <input
             id="contact-subject"
             type="text"
             value={values.subject}
             onChange={(e) => handleChange("subject", e.target.value)}
-            placeholder="How can we help?"
+            placeholder={contactForm.subjectPlaceholder}
             className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
           />
           {errors.subject && <p className="mt-1.5 text-xs text-rose-600">{errors.subject}</p>}
@@ -169,14 +168,14 @@ export default function ContactForm() {
 
         <div>
           <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-            Message <span className="text-rose-600">*</span>
+            {contactForm.message} <span className="text-rose-600">*</span>
           </label>
           <textarea
             id="contact-message"
             rows={4}
             value={values.message}
             onChange={(e) => handleChange("message", e.target.value)}
-            placeholder="Write your message here..."
+            placeholder={contactForm.messagePlaceholder}
             className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
           />
           {errors.message && <p className="mt-1.5 text-xs text-rose-600">{errors.message}</p>}
@@ -186,7 +185,7 @@ export default function ContactForm() {
           type="submit"
           className="inline-flex w-full items-center justify-center rounded-[14px] bg-[#16a34a] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#15803d]"
         >
-          Submit Message
+          {contactForm.submit}
         </button>
       </form>
     </div>

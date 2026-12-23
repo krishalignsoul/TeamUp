@@ -10,3 +10,25 @@ export const COMPANY_INFO: CompanyInfoData = {
   notice:
     "Company contact details shown here are editable placeholders for demonstration until official details are configured.",
 };
+
+export const companyLabels = {
+  name: "Company Name",
+  phone: "Contact Number",
+  email: "Email Address",
+  address: "Office Address",
+  days: "Working Days",
+  hours: "Working Hours",
+  eyebrow: "Company Information",
+  title: "Get in Touch",
+  description: "Have questions about TeamUp, turf partnerships, or upcoming features? Review the placeholder company details below.",
+} as const;
+
+export const contactPage = {
+  title: "Contact Us",
+  description: "Reach out with questions or feedback about TeamUp.",
+} as const;
+
+export const pageMetadata = {
+  title: "Contact Us — TeamUp",
+  description: "Contact TeamUp or test the demonstration contact form.",
+} as const;

@@ -70,4 +70,21 @@ export const RECENT_MATCHES: MatchItem[] = [
   },
 ];
 
-export const FILTER_OPTIONS = ["All Notes", "Football", "Cricket", "Badminton"];
+export const FILTER_OPTIONS = ["All Notes", ...new Set(RECENT_MATCHES.map((match) => match.sport))];
+
+export const matchBoard = {
+  eyebrow: "Neighborhood Corkboard & Match Notes",
+  title: "Recent Matches",
+  subtitle: "Notice Board.",
+  description: "Sticky notes pinned by local players in your area. Find last-minute spots and join upcoming turf games.",
+  filterLabel: "Filter matches by sport",
+  searchLabel: "Search matches, sports, or venues",
+  searchPlaceholder: "Search matches, venues...",
+  boardTitle: "Active Community Corkboard",
+  countLabel: "Notes Pinned",
+  preview: "Sample Match Preview",
+  empty: `No pinned match notes match your filter. Try clearing the search or choosing ${FILTER_OPTIONS[0]}.`,
+  spotsLeft: "spots left",
+  full: "Squad full",
+  joined: "Players Joined",
+} as const;

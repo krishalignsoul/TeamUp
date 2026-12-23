@@ -1,16 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import { STICKY_THEMES } from "@/config/landingpanel/theme.config";
 import { useState } from "react";
-import { FILTER_OPTIONS, RECENT_MATCHES } from "@/content/LandingPanel/Home/matches";
+import { FILTER_OPTIONS, RECENT_MATCHES, matchBoard } from "@/content/LandingPanel/Home/matches";
 
 export default function RecentMatches() {
-  const [selectedSport, setSelectedSport] = useState("All Notes");
+  const [selectedSport, setSelectedSport] = useState(FILTER_OPTIONS[0]);
   const [query, setQuery] = useState("");
 
   const visibleMatches = RECENT_MATCHES.filter((match) => {
     const matchesSport =
-      selectedSport === "All Notes" || match.sport === selectedSport;
+      selectedSport === FILTER_OPTIONS[0] || match.sport === selectedSport;
     const q = query.trim().toLowerCase();
     const matchesQuery =
       !q ||
@@ -27,17 +28,16 @@ export default function RecentMatches() {
         <div className="mx-auto mb-10 max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#d5e0d9] bg-white px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#16a34a]">
             <span className="size-1.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
-            Neighborhood Corkboard &amp; Match Notes
+            {matchBoard.eyebrow}
           </span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-5xl">
-            Recent Matches{" "}
+            {matchBoard.title}{" "}
             <span className="font-editorial italic font-normal text-[#ea580c]">
-              Notice Board.
+              {matchBoard.subtitle}
             </span>
           </h2>
           <p className="mt-3 text-sm text-[#4b6355] sm:text-base">
-            Sticky notes pinned by local players in your area. Find last-minute spots and
-            join upcoming turf games.
+            {matchBoard.description}
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export default function RecentMatches() {
           <div
             className="flex flex-wrap justify-center gap-2"
             role="group"
-            aria-label="Filter matches by sport"
+            aria-label={matchBoard.filterLabel}
           >
             {FILTER_OPTIONS.map((sport) => {
               const active = selectedSport === sport;
@@ -69,14 +69,14 @@ export default function RecentMatches() {
 
           <div className="w-full sm:w-64">
             <label htmlFor="match-board-search" className="sr-only">
-              Search matches, sports, or venues
+              {matchBoard.searchLabel}
             </label>
             <input
               id="match-board-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search matches, venues..."
+              placeholder={matchBoard.searchPlaceholder}
               className="w-full rounded-full border border-[#d5ddd7] bg-white px-4 py-2 text-xs text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:outline-none"
             />
           </div>
@@ -96,21 +96,20 @@ export default function RecentMatches() {
             <div className="flex items-center gap-2.5">
               <span className="size-2.5 rounded-full bg-[#16a34a]" aria-hidden="true" />
               <h3 className="text-sm font-bold text-[#2b2116] sm:text-base">
-                Active Community Corkboard
+                {matchBoard.boardTitle}
               </h3>
               <span className="rounded-full bg-[#dfd3ba] px-2.5 py-0.5 text-[11px] font-semibold text-[#5c4932]">
-                {visibleMatches.length} Notes Pinned
+                {visibleMatches.length} {matchBoard.countLabel}
               </span>
             </div>
             <span className="rounded-full bg-white/75 px-3 py-1 text-[11px] font-semibold text-[#5c4932]">
-              Sample Match Preview
+              {matchBoard.preview}
             </span>
           </div>
 
           {visibleMatches.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#bfa984] bg-white/50 p-10 text-center text-sm text-[#5c4932]">
-              No pinned match notes match your filter. Try clearing the search or choosing
-              All Notes.
+              {matchBoard.empty}
             </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -152,7 +151,14 @@ export default function RecentMatches() {
 
                     <div className="space-y-3 border-t border-black/10 pt-3">
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="truncate font-medium text-[#44403c]">
+                        <Image
+                          src={match.imageUrl}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="size-7 shrink-0 rounded-md object-cover"
+                        />
+                        <span className="mr-auto truncate font-medium text-[#44403c]">
                           {match.location}
                         </span>
                         <span
@@ -160,12 +166,12 @@ export default function RecentMatches() {
                             spotsLeft > 0 ? "text-[#15803d]" : "text-[#78716c]"
                           }`}
                         >
-                          {spotsLeft > 0 ? `${spotsLeft} spots left` : "Squad full"}
+                          {spotsLeft > 0 ? `${spotsLeft} ${matchBoard.spotsLeft}` : matchBoard.full}
                         </span>
                       </div>
 
                       <div className="flex items-center justify-between rounded-lg bg-[#0b1f14] px-3.5 py-2 text-xs font-semibold text-white">
-                        <span>Players Joined</span>
+                        <span>{matchBoard.joined}</span>
                         <span className="text-[#a3e635]">
                           {match.playersJoined} / {match.maxPlayers}
                         </span>

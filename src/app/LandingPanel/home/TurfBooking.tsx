@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { FEATURED_TURFS } from "@/content/LandingPanel/Home/turfs";
+import { FEATURED_TURFS, turfBooking } from "@/content/LandingPanel/Home/turfs";
 
 export default function TurfBooking() {
   const [activeId, setActiveId] = useState<string>(FEATURED_TURFS[0]?.id ?? "");
@@ -41,13 +41,13 @@ export default function TurfBooking() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="mb-10 text-left">
           <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#ccd7ce]">
-            05 / Play reservations
+            {turfBooking.eyebrow}
           </span>
           <h2 className="mt-4 text-5xl font-medium leading-[.95] tracking-[-.06em] text-[#f5f4ee] md:text-8xl">
-            Choose your<br />court.
+            {turfBooking.titleFirstLine}<br />{turfBooking.titleSecondLine}
           </h2>
           <p className="mt-4 text-sm text-[#d4dfd8]">
-            Select a venue to preview its sports, facilities and hourly rate.
+            {turfBooking.description}
           </p>
         </div>
 
@@ -65,6 +65,7 @@ export default function TurfBooking() {
                 role="button"
                 tabIndex={0}
                 aria-expanded={isActive}
+                title={`${turf.description} · ${turf.address} · ${turf.surfaceType}`}
                 onMouseEnter={() => setActiveId(turf.id)}
                 onMouseMove={(e) => handleMouseMove(turf.id, e)}
                 onMouseLeave={handleMouseLeave}
@@ -131,7 +132,7 @@ export default function TurfBooking() {
                 {/* Top Bar: Rating Badge + Expand/Close Circle */}
                 <div className="relative z-10 flex items-center justify-between gap-2 p-4 sm:p-5">
                   <span className="truncate rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
-                    {turf.rating} ★ · {turf.location.split(",")[0]}
+                    {turf.rating} ★ ({turf.reviewCount}) · {turf.location}
                   </span>
 
                   <span
@@ -159,7 +160,7 @@ export default function TurfBooking() {
                   >
                     <div className="w-full max-w-[300px] space-y-2.5 sm:w-[360px] sm:max-w-none">
                       <p className="text-xs leading-relaxed text-[#d4e2da]">
-                        {turf.sports.join(" · ")} — {turf.facilities.slice(0, 3).join(" · ")}
+                        {turf.sports.join(" · ")} — {turf.facilities.join(" · ")}
                       </p>
 
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -168,7 +169,7 @@ export default function TurfBooking() {
                             {turf.currency}
                             {turf.pricePerHour.toLocaleString("en-IN")}
                           </span>
-                          <span className="ml-1 text-xs text-white/75">/ hour</span>
+                          <span className="ml-1 text-xs text-white/75">{turfBooking.rateUnit}</span>
                         </div>
 
                         <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-md">

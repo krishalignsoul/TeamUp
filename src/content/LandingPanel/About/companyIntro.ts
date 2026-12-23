@@ -9,3 +9,16 @@ export const ABOUT_INTRO = {
   vision:
     "To become a trusted community hub where any player can find a game, book a court, or join a weekend tournament within minutes.",
 };
+
+export const introLabels = {
+  missionLabel: "Our Mission",
+  missionTitle: "Connecting Players & Venues",
+  visionLabel: "Our Vision",
+  visionTitle: "Every Neighborhood Active",
+} as const;
+
+export const pageMetadata = {
+  title: "About Us — TeamUp",
+  description:
+    "Learn about TeamUp's mission, vision, team placeholders, and project journey.",
+} as const;

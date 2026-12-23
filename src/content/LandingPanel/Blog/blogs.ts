@@ -75,3 +75,18 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
   },
 ];
+
+export const blogContent = {
+  title: "Blog",
+  description: "Stories, turf guides, and practical tips for local football, cricket, and badminton players.",
+  back: "← Back to Blog",
+  notFound: "Article Not Found — TeamUp",
+  articleSuffix: "TeamUp Blog",
+  readMore: "Read More →",
+} as const;
+
+export const pageMetadata = {
+  title: "Blog — TeamUp",
+  description:
+    "Read sample sports community articles, turf guides, and tournament tips on TeamUp.",
+} as const;

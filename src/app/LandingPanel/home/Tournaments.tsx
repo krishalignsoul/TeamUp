@@ -1,4 +1,5 @@
-import { UPCOMING_TOURNAMENTS } from "@/content/LandingPanel/Home/tournaments";
+import Image from "next/image";
+import { UPCOMING_TOURNAMENTS, tournamentSection } from "@/content/LandingPanel/Home/tournaments";
 
 export default function Tournaments() {
   return (
@@ -7,14 +8,14 @@ export default function Tournaments() {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#16a34a]">
-              Matchday Calendar
+              {tournamentSection.eyebrow}
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-              Upcoming Tournaments
+              {tournamentSection.title}
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#4b6355] sm:text-right sm:text-base">
-            Local knockout cups and weekend leagues for amateur squads.
+            {tournamentSection.description}
           </p>
         </div>
 
@@ -27,7 +28,7 @@ export default function Tournaments() {
               {/* Date & Sport */}
               <div className="flex items-center gap-4 md:col-span-3">
                 <span className="font-mono text-xs font-semibold text-[#6b8576]">
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <p className="text-sm font-bold text-[#0f1a14]">{tournament.date}</p>
@@ -39,6 +40,13 @@ export default function Tournaments() {
 
               {/* Tournament Name & Venue */}
               <div className="transition-transform duration-200 group-hover:translate-x-1 md:col-span-5">
+                <Image
+                  src={tournament.imageUrl}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="float-left mr-3 size-12 rounded-lg object-cover"
+                />
                 <h3 className="text-lg font-bold text-[#0f1a14] sm:text-xl">
                   {tournament.name}
                 </h3>
@@ -52,7 +60,7 @@ export default function Tournaments() {
                     {tournament.prizeInfo}
                   </p>
                   <p className="text-xs text-[#4b6355]">
-                    Entry: <span className="font-semibold text-[#0f1a14]">{tournament.entryFee}</span>
+                    {tournamentSection.entry} <span className="font-semibold text-[#0f1a14]">{tournament.entryFee}</span>
                   </p>
                 </div>
 

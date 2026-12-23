@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ROUTES } from "@/constants/routes";
 import FAQItem from "./FAQItem";
-import { FAQ_ITEMS } from "@/content/LandingPanel/FAQ/faq";
+import { FAQ_ITEMS, faqContent } from "@/content/LandingPanel/FAQ/faq";
 
 export default function FAQ() {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -17,11 +17,10 @@ export default function FAQ() {
     <section className="mx-auto max-w-6xl px-5 pb-24 pt-14 sm:px-6 lg:px-8">
       <div className="mb-12 text-center">
         <h1 className="text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-          Frequently Asked Questions
+          {faqContent.title}
         </h1>
         <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#4b6355]">
-          Answers to common questions about TeamUp, joining matches, turf discovery, and
-          tournaments.
+          {faqContent.description}
         </p>
       </div>
 
@@ -38,16 +37,16 @@ export default function FAQ() {
 
       <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-[24px] border border-[#e3e8e4] bg-white p-6 sm:flex-row">
         <div>
-          <h2 className="text-base font-bold text-[#0f1a14]">Want to explore the showcase?</h2>
+          <h2 className="text-base font-bold text-[#0f1a14]">{faqContent.ctaTitle}</h2>
           <p className="mt-1 text-sm text-[#4b6355]">
-            Head back to the TeamUp Home page to preview matches, turfs, tournaments, and reviews.
+            {faqContent.ctaDescription}
           </p>
         </div>
         <Link
           href={ROUTES.home}
           className="inline-flex shrink-0 items-center gap-2 rounded-[14px] bg-[#16a34a] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#15803d]"
         >
-          Back to Home
+          {faqContent.home}
         </Link>
       </div>
     </section>

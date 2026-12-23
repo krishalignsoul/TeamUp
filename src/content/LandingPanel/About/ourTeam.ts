@@ -35,3 +35,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     isPlaceholder: true,
   },
 ];
+
+export const teamSection = {
+  eyebrow: "People Behind the Project",
+  title: "Our Team",
+  description: "Editable placeholder profiles until actual team photos and bios are added.",
+  placeholder: "Placeholder Team Profiles",
+} as const;

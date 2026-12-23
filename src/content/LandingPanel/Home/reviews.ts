@@ -69,3 +69,9 @@ export const PLAYER_REVIEWS: ReviewItem[] = [
     isSample: true,
   },
 ];
+
+export const reviewSection = {
+  title: "Player Reviews",
+  description: "Drag to spin the ring, or hover any player's photo to read their review.",
+  sample: "Sample Reviews",
+} as const;

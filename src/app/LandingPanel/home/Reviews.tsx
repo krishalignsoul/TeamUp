@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { CARD_ACCENT_COLORS } from "@/config/landingpanel/theme.config";
 import { useEffect, useRef, useState } from "react";
-import { PLAYER_REVIEWS } from "@/content/LandingPanel/Home/reviews";
+import { PLAYER_REVIEWS, reviewSection } from "@/content/LandingPanel/Home/reviews";
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -25,7 +25,7 @@ function StarRating({ rating }: { rating: number }) {
 export default function Reviews() {
   const ringItems = [...PLAYER_REVIEWS, ...PLAYER_REVIEWS];
   const total = ringItems.length;
-  const angleStep = 360 / total;
+  const angleStep = 360 / Math.max(total, 1);
   const radius = 420;
 
   const [rotation, setRotation] = useState(0);
@@ -80,15 +80,17 @@ export default function Reviews() {
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
             <h2 className="text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-              Player Reviews
+              {reviewSection.title}
             </h2>
             <p className="text-base text-[#4b6355]">
-              Drag to spin the ring, or hover any player&apos;s photo to read their review.
+              {reviewSection.description}
             </p>
           </div>
-          <span className="inline-flex w-fit items-center rounded-full border border-[#e3e8e4] bg-[#f8faf8] px-3 py-1 text-xs font-medium text-[#6b8576]">
-            Sample Reviews
-          </span>
+          {PLAYER_REVIEWS.some((review) => review.isSample) && (
+            <span className="inline-flex w-fit items-center rounded-full border border-[#e3e8e4] bg-[#f8faf8] px-3 py-1 text-xs font-medium text-[#6b8576]">
+              {reviewSection.sample}
+            </span>
+          )}
         </div>
       </div>
 
@@ -186,7 +188,7 @@ export default function Reviews() {
                   }`}
                 >
                   <p className="truncate text-[13px] font-bold leading-tight">{item.playerName}</p>
-                  <p className="truncate text-[10px] text-white/80">{item.role}</p>
+                  <p className="truncate text-[10px] text-white/80">{item.role} · {item.sport}</p>
                 </div>
 
                 {/* Solid Review Overlay on Hover / Focus / Tap */}
@@ -204,7 +206,7 @@ export default function Reviews() {
 
                   <div className="pt-1.5">
                     <p className="truncate text-[12px] font-bold text-white">{item.playerName}</p>
-                    <p className="truncate text-[10px] text-white/75">{item.role}</p>
+                    <p className="truncate text-[10px] text-white/75">{item.role} · {item.sport}</p>
                   </div>
                 </div>
               </button>

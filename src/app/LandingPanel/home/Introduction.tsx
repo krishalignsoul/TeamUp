@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FEATURE_MILESTONES } from "@/content/LandingPanel/Home/introduction";
+import { FEATURE_MILESTONES, introduction } from "@/content/LandingPanel/Home/introduction";
 
 export default function Introduction() {
   return (
@@ -10,14 +10,13 @@ export default function Introduction() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="mb-12">
           <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-            Platform Overview
+            {introduction.eyebrow}
           </span>
           <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-            Everything You Need to Play
+            {introduction.title}
           </h2>
           <p className="mt-3 text-sm text-[#4b6355] sm:text-base">
-            How TeamUp simplifies finding local turfs, joining open matches, competing in
-            tournaments, and coordinating with your squad.
+            {introduction.description}
           </p>
         </div>
 

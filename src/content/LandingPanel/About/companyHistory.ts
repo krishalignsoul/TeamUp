@@ -31,3 +31,9 @@ export const COMPANY_HISTORY: HistoryMilestone[] = [
     isFutureGoal: true,
   },
 ];
+
+export const historySection = {
+  eyebrow: "Journey & Roadmap",
+  title: "Company History",
+  description: "How the TeamUp idea started, the coordination challenges it aims to solve, our development journey, and future goals (editable placeholder milestones).",
+} as const;

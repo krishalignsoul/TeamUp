@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 
 export interface HalftoneWordmarkProps {
-  text?: string;
+  text: string;
 }
 
-export default function HalftoneWordmark({ text = "TEAMUP" }: HalftoneWordmarkProps) {
+export default function HalftoneWordmark({ text }: HalftoneWordmarkProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {

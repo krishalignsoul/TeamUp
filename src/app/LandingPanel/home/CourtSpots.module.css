@@ -132,11 +132,11 @@
 }
 
 @media (width < 768px) {
-  .marker[data-sport="Football"] {
+  .marker[data-court="football"] {
     translate: -50% 0;
     padding: 18px 0 0;
     height: 46px;
   }
-  .marker[data-sport="Football"]::before { top: 0; height: 18px; }
-  .marker[data-sport="Football"]::after { top: -9px; }
+  .marker[data-court="football"]::before { top: 0; height: 18px; }
+  .marker[data-court="football"]::after { top: -9px; }
 }

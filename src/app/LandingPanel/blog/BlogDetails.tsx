@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ROUTES } from "@/constants/routes";
 import type { BlogPost } from "@/content/LandingPanel/landing.types";
+import { blogContent } from "@/content/LandingPanel/Blog/blogs";
 
 interface BlogDetailsProps {
   post: BlogPost;
@@ -15,7 +16,7 @@ export default function BlogDetails({ post }: BlogDetailsProps) {
           href={ROUTES.blog}
           className="inline-flex items-center gap-2 text-sm font-semibold text-[#16a34a] transition-colors hover:text-[#15803d]"
         >
-          &larr; Back to Blog
+          {blogContent.back}
         </Link>
       </div>
 
@@ -57,7 +58,7 @@ export default function BlogDetails({ post }: BlogDetailsProps) {
           href={ROUTES.blog}
           className="inline-flex items-center gap-2 rounded-[14px] border border-[#d5ddd7] bg-white px-5 py-2.5 text-sm font-semibold text-[#0f1a14] transition-colors hover:border-[#16a34a] hover:text-[#16a34a]"
         >
-          &larr; Back to Blog
+          {blogContent.back}
         </Link>
       </div>
     </article>
