@@ -1,0 +1,142 @@
+.layer {
+  container-type: size;
+  --lime: #e5ff57;
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+.map, .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map polygon { fill: #e5ff5729; stroke: var(--lime); stroke-width: 2px; }
+.map polyline { fill: none; stroke: var(--lime); stroke-width: 1.25px; }
+.marker {
+  position: absolute;
+  translate: -50% -100%;
+  display: flex;
+  justify-content: center;
+  min-width: 44px;
+  height: clamp(52px, 11vh, 88px);
+  padding-bottom: clamp(21px, 5vh, 47px);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: land .14s ease-out both;
+}
+.marker span {
+  background: #101813;
+  color: white;
+  font-size: clamp(12px, 1.2vw, 17px);
+  font-weight: 650;
+  white-space: nowrap;
+  padding: 0 1.15em;
+  display: flex;
+  align-items: center;
+  border-radius: 100px;
+  transition: background .18s, color .18s;
+}
+.marker::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: clamp(21px, 5vh, 47px);
+  width: 2px;
+  background: var(--lime);
+}
+.marker::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 3px solid #101813;
+  outline: 1px solid #e5ff57aa;
+  outline-offset: 7px;
+  animation: pulse 2s ease-in-out infinite;
+}
+.marker:is(:hover,:focus-visible,[aria-expanded=true]) span, .request {
+  color: #101813;
+  background: var(--lime);
+}
+.card {
+  pointer-events: auto;
+  position: absolute;
+  right: 6%;
+  bottom: max(10%, 64px);
+  width: clamp(315px, 32vw, 460px);
+  border: 1px solid #ffffff4d;
+  border-radius: 20px;
+  padding: clamp(14px, 1.65vw, 26px);
+  background: #101813;
+  color: #fff;
+  box-shadow: 0 16px 52px #0005;
+  animation: appear .25s ease-out both;
+}
+.close { position: absolute; top: 4px; right: 6px; width: 38px; height: 38px; font-size: 22px; cursor: pointer; }
+.card small { color: var(--lime); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.card h3 { font-size: clamp(24px,2.45vw,36px); font-weight: 650; letter-spacing: -.03em; margin: 4px 0; }
+.card p { font-size: clamp(12px,1.08vw,16px); color: #dbe1dc; }
+.request { width: 100%; border-radius: 100px; min-height: 44px; margin-top: 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.request:disabled { background: #263c30; color: var(--lime); cursor: default; }
+.note { color: #adbcaf; font-size: 11px; text-align: center; margin-top: 6px; }
+@keyframes land {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker span { animation: appear .3s ease-out both; animation-delay: inherit; }
+  .marker::before {
+    transform-origin: bottom;
+    animation: rise .24s ease-out both;
+    animation-delay: inherit;
+  }
+}
+@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes appear { from { opacity: 0; transform: translateY(8px); visibility: hidden; } to { opacity: 1; transform: translateY(0); visibility: visible; } }
+@keyframes pulse { 50% { outline-offset: 3px; outline-color: #e5ff5744; } }
+@media (width < 768px) {
+  .map { inset: 32% auto auto 50%; translate: -50% -32%; width: min(100%, 100cqh * 1671 / 941); height: auto; aspect-ratio: 1671 / 941; }
+  .marker { width: 44px; height: 48px; padding-bottom: 20px; }
+  .marker::before { height: 20px; }
+  .marker span { flex-shrink: 0; font-size: 11px; padding-inline: 8px; }
+  .marker:nth-of-type(1) { height: 92px; padding-bottom: 64px; }
+  .marker:nth-of-type(1)::before { height: 64px; }
+  .marker:nth-of-type(2) span { translate: -28% 0; }
+  .map polyline { display: none; }
+  .card {
+    right: 5%;
+    width: 90%;
+    bottom: max(76px, calc(64px + env(safe-area-inset-bottom)));
+    max-height: calc(100cqh - 140px);
+    overflow-y: auto;
+  }
+}
+
+@media (width < 400px) {
+  .marker span { font-size: 10px; padding-inline: 7px; }
+}
+@media (max-height: 600px) {
+  .marker { height: 40px; padding-bottom: 14px; }
+  .marker::before { height: 14px; }
+  .card { padding: 10px 16px; bottom: 52px; }
+  .card h3 { font-size: 21px; margin: 0; }
+  .request { margin-top: 6px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker, .marker::after, .card { animation: none; }
+}
+@media (width < 768px) {
+  .marker:nth-of-type(1) span { translate: -49% 0; }
+  .marker:nth-of-type(3) span { translate: 5% 0; }
+  [data-grounds]:has(+ .layer .card) { display: none; }
+}
+
+@media (width < 768px) {
+  .marker[data-sport="Football"] {
+    translate: -50% 0;
+    padding: 18px 0 0;
+    height: 46px;
+  }
+  .marker[data-sport="Football"]::before { top: 0; height: 18px; }
+  .marker[data-sport="Football"]::after { top: -9px; }
+}
