@@ -5,7 +5,7 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
 import { forgotPassword, resetPassword } from "@/content/CRM/Auth/passwordRecovery";
 import { register } from "@/content/CRM/Auth/register";
@@ -14,10 +14,17 @@ export default function PasswordRecoveryForm({ active, reset }: { active: boolea
   const [complete, setComplete] = useState(false);
   const content = reset ? resetPassword : forgotPassword;
 
+  useEffect(() => {
+    if (active || !complete) return;
+    const timer = window.setTimeout(() => setComplete(false), 400);
+    return () => window.clearTimeout(timer);
+  }, [active, complete]);
+
   return (
     <form
       inert={!active}
       aria-hidden={!active}
+      data-side={reset ? "right" : "left"}
       method="post"
       className={`relative col-start-1 row-start-2 min-w-0 mx-4 py-10 min-[375px]:mx-7 sm:mx-10 md:row-start-1 md:mx-[5.5%] md:w-[38%] ${reset ? "md:justify-self-end" : "md:justify-self-start"}`}
       onSubmit={(event) => {

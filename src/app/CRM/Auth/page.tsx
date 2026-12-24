@@ -4,19 +4,22 @@ import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
 import { login } from "@/content/CRM/Auth/login";
+import { otp } from "@/content/CRM/Auth/otp";
 import { forgotPassword, resetPassword } from "@/content/CRM/Auth/passwordRecovery";
 import { register } from "@/content/CRM/Auth/register";
 import LoginForm from "./LoginForm";
+import OtpForm from "./OtpForm";
 import PasswordRecoveryForm from "./PasswordRecoveryForm";
 import RegisterForm from "./RegisterForm";
 
 export default function AuthPage() {
   const pathname = usePathname();
-  const resetting = pathname === CRM_ROUTES.resetPassword || pathname === CRM_ROUTES.resetPasswordPage;
-  const recovering = resetting || pathname === CRM_ROUTES.forgotPassword || pathname === CRM_ROUTES.forgotPasswordPage;
-  const right = resetting || pathname === CRM_ROUTES.register || pathname === CRM_ROUTES.registerPage;
+  const resetting = pathname === CRM_ROUTES.resetPassword;
+  const recovering = resetting || pathname === CRM_ROUTES.forgotPassword;
+  const verifyingOtp = pathname === CRM_ROUTES.otp;
+  const right = resetting || verifyingOtp || pathname === CRM_ROUTES.register;
   const leftContent = recovering ? forgotPassword : login;
-  const rightContent = recovering ? resetPassword : register;
+  const rightContent = recovering ? resetPassword : verifyingOtp ? otp : register;
   const current = right ? rightContent : leftContent;
   const card = useRef<HTMLElement>(null);
   const previous = useRef(right);
@@ -36,23 +39,17 @@ export default function AuthPage() {
         <div aria-hidden="true" className="crm-corner absolute inset-0 hidden bg-primary-gradient md:block" />
         <Welcome content={leftContent} active={!right} />
         <Welcome content={rightContent} active={right} />
-        {recovering ? (
-          <>
-            <PasswordRecoveryForm active={!right} reset={false} />
-            <PasswordRecoveryForm active={right} reset />
-          </>
-        ) : (
-          <>
-            <LoginForm active={!right} />
-            <RegisterForm active={right} />
-          </>
-        )}
+        <LoginForm active={!right && !recovering} />
+        <PasswordRecoveryForm active={!right && recovering} reset={false} />
+        <RegisterForm active={right && !recovering && !verifyingOtp} />
+        <OtpForm active={verifyingOtp} />
+        <PasswordRecoveryForm active={right && recovering} reset />
       </section>
     </main>
   );
 }
 
-function Welcome({ content, active }: { content: typeof login | typeof register | typeof forgotPassword | typeof resetPassword; active: boolean }) {
+function Welcome({ content, active }: { content: typeof login | typeof register | typeof forgotPassword | typeof resetPassword | typeof otp; active: boolean }) {
   const alignRight = content === login || content === forgotPassword;
 
   return (

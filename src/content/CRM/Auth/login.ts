@@ -16,11 +16,16 @@ export const login = {
   welcomeAccent: "Back!",
   description: "We’re delighted to have you with us again. Sign in to pick up right where you left off.",
   demoMessage: "Demo only. Sign-in is not connected yet.",
+  invalidCredentials: "Invalid username or password. (Demo: admin / TeamUp@123)",
+  demoCredentials: {
+    username: "admin",
+    password: "TeamUp@123",
+  },
 } as const;
 
 export const authOptions = {
   divider: "Or with",
   google: "Google",
   apple: "Apple",
-  demoMessage: "Demo only. Social sign-in is not connected yet.",
+  demoMessage: "",
 } as const;

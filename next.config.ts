@@ -5,9 +5,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: CRM_ROUTES.root, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.register, destination: CRM_ROUTES.registerPage },
-      { source: CRM_ROUTES.forgotPassword, destination: CRM_ROUTES.forgotPasswordPage },
-      { source: CRM_ROUTES.resetPassword, destination: CRM_ROUTES.resetPasswordPage },
+      { source: CRM_ROUTES.register, destination: CRM_ROUTES.login },
+      { source: CRM_ROUTES.forgotPassword, destination: CRM_ROUTES.login },
+      { source: CRM_ROUTES.resetPassword, destination: CRM_ROUTES.login },
+      { source: CRM_ROUTES.otp, destination: CRM_ROUTES.login },
+      { source: CRM_ROUTES.dashboard, destination: CRM_ROUTES.dashboardPage },
     ];
   },
   async redirects() {

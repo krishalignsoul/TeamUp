@@ -296,8 +296,8 @@ header.over-court > nav > div > a.font-medium:not(:hover) { color: #f5f4ee; }
   caret-color: var(--heading);
 }
 
-.crm-auth > :is(form:first-of-type, aside:last-of-type) { --exit: -85%; }
-.crm-auth > :is(form:last-of-type, aside:first-of-type) { --exit: 85%; }
+.crm-auth > :is(form:first-of-type, form[data-side="left"], aside:last-of-type) { --exit: -85%; }
+.crm-auth > :is(form:not(:first-of-type):not([data-side="left"]), aside:first-of-type) { --exit: 85%; }
 .crm-auth > aside { pointer-events: none; }
 .crm-auth > form > div > :first-child { --step: 2; }
 .crm-auth > form > div > :nth-child(2) { --step: 3; }

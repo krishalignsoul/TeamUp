@@ -22,7 +22,10 @@ export default function RegisterForm({ active }: { active: boolean }) {
       className="relative col-start-1 row-start-2 min-w-0 md:row-start-1 md:justify-self-end mx-4 py-10 min-[375px]:mx-7 sm:mx-10 md:mx-[5.5%] md:w-[38%]"
       onSubmit={(event) => {
         event.preventDefault();
-        setMessage(register.demoMessage);
+        event.currentTarget.reset();
+        setShowPassword(false);
+        setMessage("");
+        window.history.pushState(null, "", CRM_ROUTES.root);
       }}
       onInput={() => setMessage("")}
     >

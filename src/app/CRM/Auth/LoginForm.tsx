@@ -20,7 +20,20 @@ export default function LoginForm({ active }: { active: boolean }) {
       className="relative col-start-1 row-start-2 min-w-0 md:row-start-1 md:justify-self-start mx-4 py-10 min-[375px]:mx-7 sm:mx-10 md:mx-[5.5%] md:w-[38%]"
       onSubmit={(event) => {
         event.preventDefault();
-        setMessage(login.demoMessage);
+        const form = event.currentTarget;
+        const usernameInput = form.elements.namedItem("username") as HTMLInputElement;
+        const passwordInput = form.elements.namedItem("password") as HTMLInputElement;
+        const isValid =
+          usernameInput.value.trim() === login.demoCredentials.username &&
+          passwordInput.value === login.demoCredentials.password;
+
+        if (!isValid) {
+          setMessage(login.invalidCredentials);
+          return;
+        }
+
+        setMessage("");
+        window.history.pushState(null, "", CRM_ROUTES.otp);
       }}
       onInput={() => setMessage("")}
     >
