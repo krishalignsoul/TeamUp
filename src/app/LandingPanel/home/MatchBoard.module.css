@@ -1,0 +1,179 @@
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 18px 18px rgb(56 50 26 / 0.22));
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.main,
+.stub {
+  --notch: 13px;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fdfcf7;
+  border-radius: 20px 20px 0 0;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+.photo {
+  position: relative;
+  height: 150px;
+  flex: none;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgb(5 20 12 / 0.88), rgb(5 20 12 / 0.1) 75%);
+}
+
+.date {
+  position: absolute;
+  z-index: 1;
+  inset: 18px auto auto 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.stub {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 20px 20px;
+  color: #f5f4ee;
+  background: #0b3d26;
+  border-radius: 0 0 20px 20px;
+  transform-origin: 0 0;
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+
+.stub[data-full="true"] {
+  background: #59645c;
+}
+
+/* The perforation */
+.stub::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 20px;
+  left: 20px;
+  border-top: 3px dotted #dcd9c8;
+}
+
+.action {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 999px;
+  color: #0b1f14;
+  background: #a3e635;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 200ms;
+}
+
+.action:hover {
+  background: #fff;
+}
+
+.stub[data-full="true"] .action {
+  color: #0b1f14;
+  background: #e8ebe6;
+}
+
+@media (width >= 40rem) {
+  .ticket {
+    flex-direction: row;
+    min-height: 270px;
+  }
+
+  .ticket:nth-child(4n + 1) {
+    transform: rotate(-0.8deg);
+  }
+
+  .ticket:nth-child(4n + 2) {
+    transform: rotate(0.7deg);
+  }
+
+  .ticket:nth-child(4n + 3) {
+    transform: rotate(0.5deg);
+  }
+
+  .ticket:nth-child(4n) {
+    transform: rotate(-0.6deg);
+  }
+
+  .main {
+    flex-direction: row;
+    border-radius: 20px 0 0 20px;
+    mask:
+      radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat;
+  }
+
+  .photo {
+    width: 118px;
+    height: auto;
+  }
+
+  .photo::after {
+    background: linear-gradient(to bottom, rgb(5 20 12 / 0.86), rgb(5 20 12 / 0.12) 80%);
+  }
+
+  .stub {
+    width: 166px;
+    flex: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 16px 20px 22px;
+    border-radius: 0 20px 20px 0;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat;
+  }
+
+  .stub::before {
+    top: 20px;
+    right: auto;
+    bottom: 20px;
+    left: -1px;
+    border-top: 0;
+    border-left: 3px dotted #dcd9c8;
+  }
+
+  /* Reaching for the ticket straightens it and starts the tear */
+  .ticket:hover,
+  .ticket:focus-within {
+    transform: none;
+  }
+
+  .ticket:hover .stub,
+  .ticket:focus-within .stub {
+    transform: translateX(7px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket,
+  .stub {
+    transition: none;
+  }
+}

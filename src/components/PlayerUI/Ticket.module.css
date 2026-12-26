@@ -1,0 +1,229 @@
+.holder {
+  perspective: 1100px;
+  /* On the holder, because the holes would cut the shadow off the ticket itself */
+  filter: drop-shadow(0 1px 0 #bfc1b2) drop-shadow(0 8px 12px rgb(10 30 18 / 0.24));
+}
+
+/* Thick card, torn along a row of holes */
+.ticket {
+  --stub: 104px;
+  --paper: #fbfaf4;
+  position: relative;
+  display: flex;
+  min-height: 148px;
+  border-radius: 12px;
+  outline: none;
+  background: var(--paper);
+  color: #0f1a14;
+  mask:
+    radial-gradient(circle 9px at var(--stub) 0, transparent 97%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at var(--stub) 100%, transparent 97%, #000) bottom / 100% 51% no-repeat;
+  transform: rotateY(calc(var(--tilt-x, 0) * 13deg)) rotateX(calc(var(--tilt-y, 0) * -11deg));
+  transition: transform 200ms ease-out;
+}
+
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 13px;
+  left: calc(var(--stub) - 1px);
+  border-left: 2.5px dotted #a9b0a4;
+}
+
+.ticket:focus-visible {
+  box-shadow: inset 0 0 0 3px #65a30d;
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--stub);
+  flex-shrink: 0;
+  border-radius: 12px 0 0 12px;
+  background:
+    url("/LandingPanel/images/textures/grass.webp") 0 0 / 220px,
+    #1d6a30;
+  background-blend-mode: multiply, normal;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgb(0 20 8 / 0.6);
+}
+
+.ticket[data-off] .stub {
+  background: #6d776f;
+}
+
+.month,
+.weekday {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.day {
+  margin-block: 5px 7px;
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px 15px 22px;
+}
+
+.venue {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.line {
+  color: #55655b;
+  font-size: 0.8125rem;
+}
+
+.time {
+  margin-block: 8px 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* The chip follows the theme, the paper does not */
+.row > span:not(.line) {
+  border-color: #d5dad1;
+  background: #fff;
+  color: #0f1a14;
+}
+
+.big .ticket {
+  --stub: 132px;
+  min-height: 236px;
+}
+
+.big .day {
+  font-size: 4rem;
+}
+
+.big .venue {
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.big .line {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+.big .time {
+  margin-top: 16px;
+  font-size: 1.25rem;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1.5px solid #d9dccf;
+  font-size: 0.875rem;
+}
+
+.turner {
+  display: grid;
+  transform: rotateY(calc(var(--tilt-x, 0) * 14deg)) rotateX(calc(var(--tilt-y, 0) * -12deg));
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+.turner[data-turned] {
+  transform: rotateY(calc(180deg + var(--tilt-x, 0) * 14deg)) rotateX(calc(var(--tilt-y, 0) * -12deg));
+}
+
+.face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  transform: none;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* Seen from behind, the tear line is on the other side */
+.back::after {
+  display: none;
+}
+
+.big .back {
+  mask: none;
+}
+
+.receipt {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px 24px;
+  font-size: 0.875rem;
+}
+
+.receipt div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.receipt dt {
+  color: #55655b;
+}
+
+.receipt dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (width < 480px) {
+  .big .ticket {
+    --stub: 96px;
+  }
+
+  .big .day {
+    font-size: 3rem;
+  }
+
+  .big .venue {
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket,
+  .turner {
+    transition: none;
+  }
+
+  .ticket {
+    transform: none;
+  }
+
+  .back {
+    transform: rotateY(180deg);
+  }
+}

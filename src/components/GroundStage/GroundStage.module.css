@@ -1,0 +1,162 @@
+.root {
+  --short: 300px;
+  --tall: clamp(500px, 66vh, 680px);
+  position: relative;
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--short);
+  overflow: hidden;
+  background: linear-gradient(#16324a, #3c5b63 46%, #2c4a33 47%, #1c3323);
+}
+
+.stage[data-size="tall"],
+.header[data-size="tall"] {
+  height: var(--tall);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms;
+}
+
+.stage[data-live] .canvas {
+  opacity: 1;
+}
+
+.still {
+  position: absolute;
+  right: 4%;
+  bottom: -8%;
+  width: auto;
+  height: 108%;
+  object-fit: contain;
+}
+
+.stage[data-live] .still {
+  visibility: hidden;
+}
+
+/* Keeps white text readable over a bright sky */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(3 16 10 / 0.8), rgb(3 16 10 / 0.58) 26%, rgb(3 16 10 / 0.14) 46%, transparent 56%);
+  pointer-events: none;
+}
+
+.tip {
+  position: absolute;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #06130c;
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  pointer-events: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: var(--short);
+  color: #fff;
+  pointer-events: none;
+}
+
+.header :is(a, button, input, select, label, [data-touch]) {
+  pointer-events: auto;
+}
+
+.copy {
+  max-width: 480px;
+  padding: 0 32px 28px;
+}
+
+.header[data-size="tall"] .copy {
+  margin-block: auto;
+  padding-top: 72px;
+}
+
+.above {
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #d5f5a0;
+}
+
+.above a:hover {
+  text-decoration: underline;
+}
+
+.title {
+  color: #fff;
+  font-size: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.description {
+  margin-top: 10px;
+  color: #e4eee6;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.foot {
+  min-width: 0;
+}
+
+@media (width < 1136px) {
+  .root {
+    --short: 330px;
+    --tall: min(78svh, 620px);
+  }
+
+  .shade {
+    background:
+      linear-gradient(rgb(3 16 10 / 0.55), transparent 84px),
+      linear-gradient(transparent 26%, rgb(3 16 10 / 0.72) 62%, rgb(3 16 10 / 0.92));
+  }
+
+  .still {
+    right: 50%;
+    bottom: auto;
+    top: 8%;
+    height: 66%;
+    transform: translateX(50%);
+  }
+
+  .copy,
+  .header[data-size="tall"] .copy {
+    max-width: none;
+    margin-block: 0;
+    padding: 0 16px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { CRM_ROUTES, LANDING_ROUTES } from "./src/constants/routes";
+import { CRM_ROUTES, LANDING_ROUTES, TURF_ROUTES } from "./src/constants/routes";
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/LandingPanel", destination: LANDING_ROUTES.home, permanent: false },
       { source: "/LandingPanel/about", destination: LANDING_ROUTES.about, permanent: false },
       { source: "/LandingPanel/contact", destination: LANDING_ROUTES.contact, permanent: false },
+      { source: TURF_ROUTES.root, destination: TURF_ROUTES.dashboard, permanent: false },
     ];
   },
   devIndicators: false,

@@ -1,0 +1,92 @@
+import { ASSETS } from "@/constants/assets";
+import type { Entrant, Inquiry, Tournament } from "./turf.types";
+
+export const TOURNAMENTS: Tournament[] = [
+  {
+    id: "TR-301",
+    title: "New Year 7v7 Cup",
+    sport: "Football",
+    description: "Two-day knockout cup for amateur 7v7 teams.",
+    photos: [ASSETS.TURFS.GREENFIELD_ARENA],
+    registrationOpens: "2026-12-15",
+    registrationCloses: "2027-01-05",
+    startsOn: "2027-01-09",
+    endsOn: "2027-01-10",
+    capacity: 8,
+    entryFee: 4000,
+    approvalRequired: true,
+    eligibility: "Amateur teams only. Players must be 16 or older.",
+    rules: "7 players and up to 4 substitutes. Two halves of 20 minutes.",
+    cancellationTerms: "Full refund if the organizer cancels. Teams can withdraw until registration closes.",
+    bookingIds: ["BK-2130", "BK-2131"],
+    status: "Published",
+  },
+  {
+    id: "TR-302",
+    title: "Box Cricket Sundays",
+    sport: "Box Cricket",
+    description: "One-day league for six-a-side teams.",
+    photos: [ASSETS.TURFS.PITCHSIDE_ROOFTOP],
+    registrationOpens: "2027-01-02",
+    registrationCloses: "2027-01-20",
+    startsOn: "2027-01-24",
+    endsOn: "2027-01-24",
+    capacity: 6,
+    entryFee: 2500,
+    approvalRequired: false,
+    eligibility: "Open to all.",
+    rules: "Six overs a side.",
+    cancellationTerms: "Full refund if the organizer cancels.",
+    bookingIds: [],
+    status: "Draft",
+  },
+  {
+    id: "TR-298",
+    title: "Winter 5v5 League",
+    sport: "Football",
+    description: "Four-team round robin.",
+    photos: [ASSETS.TURFS.VELOCITY_PARK],
+    registrationOpens: "2026-11-15",
+    registrationCloses: "2026-12-10",
+    startsOn: "2026-12-13",
+    endsOn: "2026-12-13",
+    capacity: 4,
+    entryFee: 2000,
+    approvalRequired: true,
+    eligibility: "Open to all.",
+    rules: "Five players and up to three substitutes.",
+    cancellationTerms: "Full refund if the organizer cancels.",
+    bookingIds: [],
+    status: "Published",
+  },
+];
+
+export const ENTRANTS: Entrant[] = [
+  { id: "EN-1", tournamentId: "TR-301", team: "Indiranagar United", captain: "Karan Joshi", contact: "9800000108", players: 10, submittedOn: "2026-12-16", approval: "Approved", payment: "Paid" },
+  { id: "EN-2", tournamentId: "TR-301", team: "Night Owls FC", captain: "Vikram Singh", contact: "9800000106", players: 11, submittedOn: "2026-12-18", approval: "Approved", payment: "Paid" },
+  { id: "EN-3", tournamentId: "TR-301", team: "East Side XI", captain: "Imran Sheikh", contact: "9800000111", players: 9, submittedOn: "2026-12-20", approval: "Approved", payment: "Pending" },
+  { id: "EN-4", tournamentId: "TR-301", team: "Lakeview Rangers", captain: "Arjun Prasad", contact: "9800000101", players: 10, submittedOn: "2026-12-23", approval: "Pending", payment: "Not due" },
+  { id: "EN-5", tournamentId: "TR-301", team: "Metro Kicks", captain: "Farhan Ali", contact: "9800000104", players: 8, submittedOn: "2026-12-24", approval: "Pending", payment: "Not due" },
+  { id: "EN-6", tournamentId: "TR-298", team: "Night Owls FC", captain: "Vikram Singh", contact: "9800000106", players: 8, submittedOn: "2026-11-20", approval: "Approved", payment: "Paid" },
+  { id: "EN-7", tournamentId: "TR-298", team: "Koramangala Five", captain: "Dev Shah", contact: "9800000103", players: 7, submittedOn: "2026-11-22", approval: "Approved", payment: "Paid" },
+];
+
+export const INQUIRIES: Inquiry[] = [
+  {
+    id: "IQ-1",
+    tournamentId: "TR-301",
+    name: "Arjun Prasad",
+    subject: "Substitute limit",
+    messages: [{ author: "Arjun Prasad", text: "Can we register five substitutes instead of four?", sentOn: "2026-12-23" }],
+  },
+  {
+    id: "IQ-2",
+    tournamentId: "TR-301",
+    name: "Imran Sheikh",
+    subject: "Match timings",
+    messages: [
+      { author: "Imran Sheikh", text: "What time does the first match start?", sentOn: "2026-12-21" },
+      { author: "You", text: "The first match starts at 8:30 AM. Please arrive by 8:00 AM.", sentOn: "2026-12-22" },
+    ],
+  },
+];

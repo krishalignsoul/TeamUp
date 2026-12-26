@@ -1,0 +1,344 @@
+.scene {
+  --tube: linear-gradient(90deg, #04120a, #1f5a38 22%, #7fae92 36%, #22603d 54%, #0c2f1b 78%, #04120a);
+  --tube-lying: linear-gradient(#0a2a18, #7fae92 24%, #22603d 48%, #0c2f1b 76%, #04120a);
+  --mesh: url("/LandingPanel/images/gear/chain-link.webp") 0 0 / 60px 60px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: clamp(740px, 94svh, 900px);
+  margin-top: 44px;
+  background: #06120b;
+  color: #fff;
+}
+
+.ground,
+.fence,
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+/* The lights dip while the gate is shut and come back up on the next ground */
+.ground {
+  z-index: -3;
+  filter: brightness(0.3);
+  scale: 1.07;
+  transition:
+    filter 520ms ease-out,
+    scale 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene[data-open="true"] .ground {
+  filter: none;
+  scale: 1;
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.photo[data-shown="true"] {
+  opacity: 1;
+}
+
+.shade {
+  z-index: -1;
+  background:
+    linear-gradient(rgb(4 14 8 / 0.62), transparent 40%),
+    linear-gradient(to top, rgb(4 14 8 / 0.94), rgb(4 14 8 / 0.6) 24%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Fence either side, with a double gate in the middle */
+.fence {
+  z-index: -2;
+  display: grid;
+  grid-template-columns: 1fr min(100vw, 1080px) 1fr;
+  perspective: 1500px;
+}
+
+.side {
+  position: relative;
+  background:
+    var(--tube-lying) 0 52% / 100% 12px no-repeat,
+    var(--mesh);
+}
+
+.gate {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+/* Gate posts */
+.gate::before,
+.gate::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: -11px;
+  width: 22px;
+  background: var(--tube);
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.5);
+}
+
+.gate::after {
+  right: -11px;
+  left: auto;
+}
+
+.leaf {
+  position: absolute;
+  top: 20px;
+  bottom: 10px;
+  left: 12px;
+  width: calc(50% - 14px);
+  background:
+    var(--tube) 0 0 / 14px 100% no-repeat,
+    var(--tube) 100% 0 / 14px 100% no-repeat,
+    var(--tube-lying) 0 0 / 100% 14px no-repeat,
+    var(--tube-lying) 0 52% / 100% 12px no-repeat,
+    var(--tube-lying) 0 100% / 100% 14px no-repeat,
+    var(--mesh);
+  transform-origin: 0 50%;
+  transition: transform 600ms cubic-bezier(0.55, 0, 0.7, 0.4);
+}
+
+.leaf + .leaf {
+  right: 12px;
+  left: auto;
+  transform-origin: 100% 50%;
+}
+
+/* The latch, on the edge where the two leaves meet */
+.leaf::after {
+  content: "";
+  position: absolute;
+  top: calc(52% - 34px);
+  right: -8px;
+  width: 42px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(#eef2ef, #9da8a2 45%, #55605a);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.6);
+}
+
+.leaf + .leaf::after {
+  right: auto;
+  left: -8px;
+}
+
+.scene[data-open="true"] .leaf {
+  transform: rotateY(76deg);
+  transition: transform 1250ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.scene[data-open="true"] .leaf + .leaf {
+  transform: rotateY(-76deg);
+}
+
+/* The top rail, with a hook for every key */
+.rack {
+  position: relative;
+}
+
+.rack::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 20px;
+  background: var(--tube-lying);
+  box-shadow: 0 10px 18px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.keys {
+  display: flex;
+  gap: clamp(0px, 1.4vw, 20px);
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 14px 12px 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.slot {
+  position: relative;
+  flex: none;
+  width: 154px;
+}
+
+.slot::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  left: calc(55% - 5px);
+  width: 10px;
+  height: 34px;
+  border: 3px solid #cfd8d3;
+  border-top-color: transparent;
+  border-right-color: #8b9791;
+  border-radius: 6px;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.6));
+}
+
+.key {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 200 / 264;
+  color: #fff;
+  transform-origin: 55% 6%;
+  transition: transform 700ms cubic-bezier(0.34, 1.7, 0.5, 1);
+  outline: none;
+}
+
+.key:hover {
+  transform: rotate(4deg);
+}
+
+.key[aria-pressed="true"] {
+  color: #0b1f14;
+  transform: translateY(12px) scale(1.07);
+}
+
+.metal {
+  opacity: 0;
+  filter: drop-shadow(0 14px 12px rgb(0 0 0 / 0.5));
+  transition: opacity 200ms;
+}
+
+.metal[data-shown="true"] {
+  opacity: 1;
+}
+
+.tag {
+  position: absolute;
+  inset: 32.5% 14.5% 33.5% 24%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  text-align: center;
+}
+
+.key:focus-visible .tag {
+  border-radius: 6px;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.name {
+  text-wrap: balance;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.price {
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px 40px;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 0 20px 36px;
+}
+
+.title {
+  margin-top: 10px;
+  max-width: 13ch;
+  text-wrap: balance;
+  font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  color: #fff;
+}
+
+@media (width >= 40rem) {
+  .slot {
+    width: 194px;
+  }
+
+  .name {
+    font-size: 0.9375rem;
+  }
+
+  .price {
+    font-size: 0.8125rem;
+  }
+
+  .info {
+    padding: 0 32px 52px;
+  }
+}
+
+@media (width >= 64rem) {
+  .info {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slot {
+    transform-origin: 55% 14px;
+  }
+
+  .scene[data-open="true"] .slot {
+    animation: hang 1500ms calc(var(--order) * 80ms) cubic-bezier(0.36, 0, 0.3, 1);
+  }
+
+  .info {
+    animation: arrive 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes hang {
+  0% {
+    transform: rotate(-7deg);
+  }
+
+  35% {
+    transform: rotate(4.5deg);
+  }
+
+  65% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ground,
+  .leaf,
+  .key,
+  .metal,
+  .scene[data-open="true"] .leaf {
+    transition: none;
+  }
+}

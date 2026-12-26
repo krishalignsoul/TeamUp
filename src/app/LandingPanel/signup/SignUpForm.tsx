@@ -1,6 +1,7 @@
 "use client";
 
 import { EyeButton } from "@/components/Button/EyeButton";
+import AuthScene from "@/components/AuthScene/AuthScene";
 import { ROUTES } from "@/constants/routes";
 import Link from "next/link";
 import { useState } from "react";
@@ -89,146 +90,144 @@ export default function SignUpForm() {
   };
 
   return (
-    <section className="mx-auto flex max-w-md flex-col justify-center px-5 pb-24 pt-14">
-      <div className="liquid-glass rounded-[26px] p-6 sm:p-8">
-        <div className="mb-6 text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-[#0f1a14]">{signup.title}</h1>
-          <p className="mt-2 text-sm text-[#4b6355]">
-            {signup.description}
-          </p>
-        </div>
-
-        <div className="mb-6 rounded-[12px] border border-[#e3e8e4] bg-[#f6f8f5] p-3 text-xs leading-relaxed text-[#4b6355]">
-          {signup.demo}
-        </div>
-
-        {submitted && (
-          <div
-            role="status"
-            className="mb-6 rounded-[14px] border border-[#86efac] bg-[#e8f8ee] p-3.5 text-sm font-medium text-[#15803d]"
-          >
-            {signup.success}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div>
-            <label htmlFor="signup-fullName" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              {signup.name}
-            </label>
-            <input
-              id="signup-fullName"
-              type="text"
-              autoComplete="name"
-              value={values.fullName}
-              onChange={(e) => handleChange("fullName", e.target.value)}
-              placeholder={signup.namePlaceholder}
-              className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
-            />
-            {errors.fullName && <p className="mt-1.5 text-xs text-rose-600">{errors.fullName}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="signup-email" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              {signup.email}
-            </label>
-            <input
-              id="signup-email"
-              type="email"
-              autoComplete="email"
-              value={values.email}
-              onChange={(e) => handleChange("email", e.target.value)}
-              placeholder={signup.emailPlaceholder}
-              className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
-            />
-            {errors.email && <p className="mt-1.5 text-xs text-rose-600">{errors.email}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="signup-phone" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              {signup.phone}
-            </label>
-            <input
-              id="signup-phone"
-              type="tel"
-              autoComplete="tel"
-              value={values.phone}
-              onChange={(e) => handleChange("phone", e.target.value)}
-              placeholder={signup.phonePlaceholder}
-              className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
-            />
-            {errors.phone && <p className="mt-1.5 text-xs text-rose-600">{errors.phone}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="signup-password" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              {signup.password}
-            </label>
-            <div className="relative">
-              <input
-                id="signup-password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                value={values.password}
-                onChange={(e) => handleChange("password", e.target.value)}
-                placeholder={signup.passwordPlaceholder}
-                className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] py-3 pl-4 pr-16 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? signup.hidePassword : signup.showPassword}
-                className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#6b8576] hover:text-[#16a34a]"
-              >
-                {showPassword ? signup.hide : signup.show}
-              </button>
-            </div>
-            {errors.password && <p className="mt-1.5 text-xs text-rose-600">{errors.password}</p>}
-          </div>
-
-          <div>
-            <label htmlFor="signup-confirmPassword" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
-              {signup.confirm}
-            </label>
-            <div className="relative">
-              <input
-                id="signup-confirmPassword"
-                type={showConfirmPassword ? "text" : "password"}
-                autoComplete="new-password"
-                value={values.confirmPassword}
-                onChange={(e) => handleChange("confirmPassword", e.target.value)}
-                placeholder={signup.confirmPlaceholder}
-                className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] py-3 pl-4 pr-16 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
-              />
-              <button
-                type="button"
-                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                aria-label={showConfirmPassword ? signup.hideConfirm : signup.showConfirm}
-                className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#6b8576] hover:text-[#16a34a]"
-              >
-                {showConfirmPassword ? signup.hide : signup.show}
-              </button>
-            </div>
-            {errors.confirmPassword && (
-              <p className="mt-1.5 text-xs text-rose-600">{errors.confirmPassword}</p>
-            )}
-          </div>
-
-          <EyeButton
-            label={signup.submit}
-            type="submit"
-            variant="primary"
-            className="mt-2 w-full py-3"
-          />
-        </form>
-
-        <p className="mt-6 text-center text-sm text-[#4b6355]">
-          {signup.loginPrompt}{" "}
-          <Link href={ROUTES.login} className="font-semibold text-[#16a34a] hover:text-[#15803d]">
-            {signup.login}
-          </Link>
+    <AuthScene ground="court" headline={signup.headline} isDone={submitted}>
+      <div className="mb-6">
+        <h1 className="text-4xl font-medium leading-none tracking-[-.05em] text-[#0f1a14] sm:text-5xl">{signup.title}</h1>
+        <p className="mt-3 text-base text-[#4b6355]">
+          {signup.description}
         </p>
       </div>
-    </section>
+
+      <div className="mb-6 rounded-[12px] border border-[#e3e8e4] bg-[#f6f8f5] p-3 text-xs leading-relaxed text-[#4b6355]">
+        {signup.demo}
+      </div>
+
+      {submitted && (
+        <div
+          role="status"
+          className="mb-6 rounded-[14px] border border-[#86efac] bg-[#e8f8ee] p-3.5 text-sm font-medium text-[#15803d]"
+        >
+          {signup.success}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} noValidate className="grid gap-x-4 gap-y-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label htmlFor="signup-fullName" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
+            {signup.name}
+          </label>
+          <input
+            id="signup-fullName"
+            type="text"
+            autoComplete="name"
+            value={values.fullName}
+            onChange={(e) => handleChange("fullName", e.target.value)}
+            placeholder={signup.namePlaceholder}
+            className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
+          />
+          {errors.fullName && <p className="mt-1.5 text-xs text-rose-600">{errors.fullName}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="signup-email" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
+            {signup.email}
+          </label>
+          <input
+            id="signup-email"
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(e) => handleChange("email", e.target.value)}
+            placeholder={signup.emailPlaceholder}
+            className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
+          />
+          {errors.email && <p className="mt-1.5 text-xs text-rose-600">{errors.email}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="signup-phone" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
+            {signup.phone}
+          </label>
+          <input
+            id="signup-phone"
+            type="tel"
+            autoComplete="tel"
+            value={values.phone}
+            onChange={(e) => handleChange("phone", e.target.value)}
+            placeholder={signup.phonePlaceholder}
+            className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] px-4 py-3 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
+          />
+          {errors.phone && <p className="mt-1.5 text-xs text-rose-600">{errors.phone}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="signup-password" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
+            {signup.password}
+          </label>
+          <div className="relative">
+            <input
+              id="signup-password"
+              type={showPassword ? "text" : "password"}
+              autoComplete="new-password"
+              value={values.password}
+              onChange={(e) => handleChange("password", e.target.value)}
+              placeholder={signup.passwordPlaceholder}
+              className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] py-3 pl-4 pr-16 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? signup.hidePassword : signup.showPassword}
+              className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#6b8576] hover:text-[#16a34a]"
+            >
+              {showPassword ? signup.hide : signup.show}
+            </button>
+          </div>
+          {errors.password && <p className="mt-1.5 text-xs text-rose-600">{errors.password}</p>}
+        </div>
+
+        <div>
+          <label htmlFor="signup-confirmPassword" className="mb-1.5 block text-sm font-semibold text-[#0f1a14]">
+            {signup.confirm}
+          </label>
+          <div className="relative">
+            <input
+              id="signup-confirmPassword"
+              type={showConfirmPassword ? "text" : "password"}
+              autoComplete="new-password"
+              value={values.confirmPassword}
+              onChange={(e) => handleChange("confirmPassword", e.target.value)}
+              placeholder={signup.confirmPlaceholder}
+              className="w-full rounded-[14px] border border-[#e3e8e4] bg-[#f6f8f5] py-3 pl-4 pr-16 text-sm text-[#0f1a14] placeholder:text-[#6b8576] focus:border-[#16a34a] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16a34a]/20"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirmPassword((prev) => !prev)}
+              aria-label={showConfirmPassword ? signup.hideConfirm : signup.showConfirm}
+              className="absolute inset-y-0 right-0 px-3.5 text-xs font-semibold text-[#6b8576] hover:text-[#16a34a]"
+            >
+              {showConfirmPassword ? signup.hide : signup.show}
+            </button>
+          </div>
+          {errors.confirmPassword && (
+            <p className="mt-1.5 text-xs text-rose-600">{errors.confirmPassword}</p>
+          )}
+        </div>
+
+        <EyeButton
+          label={signup.submit}
+          type="submit"
+          variant="primary"
+          className="mt-2 w-full py-3 sm:col-span-2"
+        />
+      </form>
+
+      <p className="mt-6 text-center text-sm text-[#4b6355]">
+        {signup.loginPrompt}{" "}
+        <Link href={ROUTES.login} className="font-semibold text-[#16a34a] hover:text-[#15803d]">
+          {signup.login}
+        </Link>
+      </p>
+    </AuthScene>
   );
 }

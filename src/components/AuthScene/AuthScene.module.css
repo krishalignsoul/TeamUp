@@ -1,0 +1,245 @@
+/* The ground runs up underneath the site header */
+.scene {
+  --under: 210px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  margin-top: -64px;
+  padding: 176px 30px var(--under);
+  background: #04080c;
+  color: #fff;
+}
+
+.scene[data-ground="court"] {
+  --under: 320px;
+  padding-inline: 16px;
+  padding-top: 112px;
+}
+
+/* The stands. Their horizon, 74% down the picture, sits on the horizon of the 3D ground. */
+.backdrop {
+  --h: 900px;
+  position: absolute;
+  z-index: -2;
+  bottom: calc(var(--under) - 26px + 210px - var(--h) * 0.26);
+  left: 50%;
+  width: calc(var(--h) * 1.636);
+  height: var(--h);
+  translate: -50% 0;
+  animation: lights 1100ms both;
+}
+
+/* The last rows of the picture, drawn out to the bottom of the page for when there is no 3D ground */
+.backdrop::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  left: 0;
+  height: 420px;
+  background: url("/LandingPanel/images/grounds/stands-football.webp") 50% 100% / 100% 6000%;
+}
+
+.scene[data-ground="court"] .backdrop::after {
+  background-image: url("/LandingPanel/images/grounds/stands-basketball.webp");
+}
+
+.scene[data-ground="court"] .backdrop {
+  bottom: calc(var(--under) - 200px + 240px - var(--h) * 0.26);
+}
+
+.layer {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.front {
+  z-index: 2;
+}
+
+.headline {
+  display: none;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  color: #0f1a14;
+}
+
+.face {
+  position: relative;
+  animation: lights 1100ms both;
+}
+
+/* Grass: a target sheet tied into the goal, with the two top corners cut out to aim at */
+.scene[data-ground="grass"] .face {
+  --cut: 46px;
+  --ring: calc(var(--cut) + 9px);
+  padding: 40px 22px 30px;
+  background:
+    radial-gradient(circle at 0 0, transparent var(--ring), #fbfcf8 calc(var(--ring) + 0.5px) calc(var(--ring) + 7px), #16a34a calc(var(--ring) + 7.5px) calc(var(--ring) + 12px), transparent calc(var(--ring) + 12.5px)),
+    radial-gradient(circle at 100% 0, transparent var(--ring), #fbfcf8 calc(var(--ring) + 0.5px) calc(var(--ring) + 7px), #16a34a calc(var(--ring) + 7.5px) calc(var(--ring) + 12px), transparent calc(var(--ring) + 12.5px)),
+    radial-gradient(circle at 0 0, #a3e635 var(--ring), transparent calc(var(--ring) + 0.5px)),
+    radial-gradient(circle at 100% 0, #a3e635 var(--ring), transparent calc(var(--ring) + 0.5px)),
+    linear-gradient(100deg, #f1f3ec, #fbfcf8 22%, #f3f5ee 48%, #fcfdf9 74%, #eef0e9);
+  mask:
+    radial-gradient(circle at 0 0, transparent var(--cut), #000 calc(var(--cut) + 0.6px)) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 0, transparent var(--cut), #000 calc(var(--cut) + 0.6px)) 100% 0 / 51% 100% no-repeat;
+}
+
+/* The heading stays between the corners */
+.scene[data-ground="grass"] .face > :first-child {
+  padding-inline: 48px;
+  text-align: center;
+}
+
+/* Court: a glass-fibre backboard with its painted border */
+.scene[data-ground="court"] .face {
+  padding: 34px 26px 26px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #f3f5f1, #fdfdfb 38%, #f4f6f2 70%, #fbfcfa);
+  box-shadow:
+    inset 0 0 0 7px #fff,
+    inset 0 0 0 11px #e4531b,
+    inset 0 -2px 8px rgb(0 0 0 / 0.2),
+    0 1px 0 #fff,
+    0 18px 40px rgb(0 0 0 / 0.45);
+}
+
+.panel[data-shot="in"] {
+  animation: pushed 620ms cubic-bezier(0.22, 1, 0.36, 1) 560ms;
+}
+
+.panel[data-shot="out"] {
+  animation: rattled 480ms ease-out 600ms;
+}
+
+.scene[data-ground="court"] .panel[data-shot="in"] {
+  animation-delay: 1000ms;
+}
+
+.scene[data-ground="court"] .panel[data-shot="out"] {
+  animation-delay: 980ms;
+}
+
+@keyframes pushed {
+  25% {
+    transform: perspective(1400px) rotateX(-2.2deg) translateY(-2px);
+  }
+
+  60% {
+    transform: perspective(1400px) rotateX(0.9deg);
+  }
+}
+
+@keyframes rattled {
+  15% {
+    transform: translate(-3px, 3px);
+  }
+
+  40% {
+    transform: translate(3px, -1px);
+  }
+
+  70% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* Floodlights strike twice before they hold, in step with the 3D layer */
+@keyframes lights {
+  0% {
+    filter: brightness(0.15);
+  }
+
+  12% {
+    filter: brightness(0.85);
+  }
+
+  13%,
+  26% {
+    filter: brightness(0.22);
+  }
+
+  75%,
+  100% {
+    filter: none;
+  }
+}
+
+@media (width >= 40rem) {
+  .scene[data-ground="grass"] .face {
+    --cut: 72px;
+    padding: 52px 40px 38px;
+  }
+
+  .scene[data-ground="grass"] .face > :first-child {
+    padding-inline: 90px;
+  }
+
+  .scene[data-ground="court"] .face {
+    padding: 42px 42px 30px;
+  }
+}
+
+@media (width >= 64rem) {
+  .scene {
+    --under: 230px;
+    --side: max(108px, calc((100vw - 1152px) / 2));
+    grid-template-columns: minmax(0, 1fr) 540px;
+    align-items: center;
+    gap: 140px;
+    min-height: max(100svh, 900px);
+    padding: 190px var(--side) var(--under);
+  }
+
+  .scene[data-ground="court"] {
+    --under: 370px;
+    --side: max(40px, calc((100vw - 1152px) / 2));
+    grid-template-columns: minmax(0, 1fr) 600px;
+    gap: 90px;
+    padding-inline: var(--side);
+    padding-top: 116px;
+  }
+
+  .panel {
+    max-width: none;
+  }
+
+  .backdrop {
+    --h: max(1160px, 66vw);
+    bottom: calc(var(--under) - 46px + 300px - var(--h) * 0.26);
+  }
+
+  .scene[data-ground="court"] .backdrop {
+    bottom: calc(var(--under) - 262px + 330px - var(--h) * 0.26);
+  }
+
+  .headline {
+    display: block;
+    align-self: start;
+    max-width: 8ch;
+    margin-left: calc(40px - min(var(--side), 40px));
+    font-size: clamp(3.6rem, 6.4vw, 6.4rem);
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+    text-shadow: 0 2px 40px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .face,
+  .panel[data-shot] {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,228 @@
+.poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #04080c;
+}
+
+/* The empty stands under the lights, a little out of focus behind the cup */
+.stands {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+.shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(#0a1a12, transparent 20%),
+    linear-gradient(90deg, rgb(4 10 8 / 0.7), transparent 60%);
+}
+
+.stage {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 40px 20px 0;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+}
+
+.title {
+  margin-top: 26px;
+  max-width: 8ch;
+  text-wrap: balance;
+  font-size: clamp(4rem, 11vw, 9.5rem);
+  font-weight: 500;
+  line-height: 0.84;
+  letter-spacing: -0.07em;
+  color: #f5f4ee;
+}
+
+.trophy {
+  position: relative;
+  width: min(92vw, 400px);
+  aspect-ratio: 0.82;
+  margin-top: 28px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.trophy:active {
+  cursor: grabbing;
+}
+
+.trophy canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Lamp glow behind the metal */
+.trophy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -30% 6%;
+  background: radial-gradient(closest-side, rgb(255 226 160 / 0.3), transparent);
+}
+
+.still {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.trophy[data-live] .still {
+  visibility: hidden;
+}
+
+/* Black lacquer plinth, one silver shield per team place */
+.plinth {
+  position: relative;
+  border-top: 2px solid #59635d;
+  background: linear-gradient(#232927, #0d1110 16%, #070a09 70%, #0f1412);
+  box-shadow: 0 -30px 50px -20px rgb(0 0 0 / 0.7);
+}
+
+/* The cup's gold, caught in the lacquer */
+.plinth::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(80vw, 330px);
+  height: 74%;
+  background: radial-gradient(50% 100% at 50% 0, rgb(242 182 69 / 0.4), transparent);
+  translate: -50% 0;
+}
+
+.shields {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px clamp(10px, 2vw, 26px);
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 34px 20px 30px;
+}
+
+.shield {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(76px, 20vw, 108px);
+  aspect-ratio: 108 / 126;
+}
+
+.plate {
+  z-index: 0;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.8));
+}
+
+.number {
+  position: relative;
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: #232b27;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.85);
+}
+
+.state {
+  position: relative;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #232b27;
+}
+
+/* No team yet: the place is only marked out in the lacquer */
+.shield[data-taken="false"] .number,
+.shield[data-taken="false"] .state {
+  color: #dfe7e2;
+  text-shadow: none;
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.caption {
+  position: relative;
+  padding: 0 20px 26px;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: #ccd7ce;
+}
+
+@media (width >= 40rem) {
+  .stage {
+    padding-inline: 32px;
+  }
+}
+
+@media (width >= 64rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 560px;
+    align-items: end;
+    padding-top: 0;
+  }
+
+  .words {
+    align-self: center;
+    padding-bottom: 40px;
+  }
+
+  .title {
+    margin-right: -120px;
+  }
+
+  .trophy {
+    width: 560px;
+    margin: 0;
+  }
+
+  .plinth::before {
+    left: calc(50% + min(50vw, 576px) - 312px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shields[data-inview="false"] .plate {
+    opacity: 0;
+    scale: 1.7;
+  }
+
+  .shields[data-inview="true"] .plate {
+    animation: fixed 420ms calc(300ms + var(--order) * 160ms) cubic-bezier(0.3, 0, 0.2, 1) backwards;
+  }
+}
+
+/* Each shield is pressed on in turn */
+@keyframes fixed {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+
+  75% {
+    opacity: 1;
+    scale: 0.96;
+  }
+}

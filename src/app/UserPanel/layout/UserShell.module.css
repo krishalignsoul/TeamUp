@@ -1,0 +1,324 @@
+.shell {
+  display: flex;
+  min-height: 100dvh;
+}
+
+.skip {
+  position: fixed;
+  z-index: 60;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b1f14;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* The touchline: mown grass with a chalk line, and the ball rolling along it */
+.side {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 236px;
+  height: 100dvh;
+  overflow: hidden auto;
+  background:
+    linear-gradient(90deg, transparent 80%, rgb(0 0 0 / 0.22)),
+    repeating-linear-gradient(rgb(255 255 255 / 0.05) 0 84px, transparent 84px 168px),
+    url("/LandingPanel/images/textures/grass.webp") 0 0 / 300px,
+    #17522a;
+  background-blend-mode: normal, normal, multiply, normal;
+  color: #fff;
+  scrollbar-width: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 20px 14px;
+}
+
+.mark {
+  border-radius: 9px;
+  background: #fff;
+}
+
+.name,
+.role {
+  display: block;
+  line-height: 1.15;
+}
+
+.name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  color: #d6ecd9;
+  font-size: 0.8125rem;
+}
+
+.nav {
+  position: relative;
+  flex: 1;
+  padding: 4px 42px 10px 10px;
+}
+
+.nav::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 20px;
+  bottom: 0;
+  width: 2px;
+  background: rgb(255 255 255 / 0.7);
+}
+
+.group + .group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgb(0 20 8 / 0.7);
+  transition: background-color 140ms;
+}
+
+.link:hover {
+  background: rgb(0 22 10 / 0.4);
+}
+
+.link[aria-current="page"] {
+  background: #fff;
+  color: #0b1f14;
+  font-weight: 700;
+  text-shadow: none;
+}
+
+.link:focus-visible,
+.brand:focus-visible {
+  outline: 3px solid #d9f99d;
+  outline-offset: -1px;
+}
+
+.count {
+  min-width: 21px;
+  padding: 1px 6px;
+  border-radius: 7px;
+  background: #a3e635;
+  color: #0b1f14;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: none;
+}
+
+.note {
+  margin: 0 10px 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgb(0 18 8 / 0.62);
+  color: #dcebdf;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.note strong {
+  display: block;
+  color: #fde68a;
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.bar {
+  position: absolute;
+  z-index: 20;
+  inset: 14px 24px auto;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tool,
+.coins,
+.leave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: 9px;
+  outline: none;
+  background: rgb(5 24 14 / 0.78);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background-color 140ms;
+}
+
+.tool {
+  width: 38px;
+}
+
+.coins {
+  gap: 8px;
+  padding: 0 13px 0 7px;
+}
+
+.leave {
+  padding: 0 13px;
+}
+
+.tool:hover,
+.coins:hover,
+.leave:hover {
+  background: #0b1f14;
+}
+
+.tool:focus-visible,
+.coins:focus-visible,
+.leave:focus-visible {
+  outline: 3px solid #d9f99d;
+}
+
+.me {
+  background: #a3e635;
+  color: #0b1f14;
+}
+
+.me:hover {
+  background: #bef264;
+}
+
+.coin {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffe9a8, #e9ae35 58%, #b77a13);
+  box-shadow:
+    inset 0 0 0 2px #f6cc64,
+    inset 0 0 0 3px #a86c0d;
+  color: #6d4300;
+  font-size: 0.6875rem;
+  font-weight: 800;
+}
+
+.toggle,
+.cover {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  inset: auto 16px 24px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast p {
+  max-width: 32rem;
+  padding: 13px 18px;
+  border-radius: 11px;
+  background: #06130c;
+  box-shadow: 0 0 0 1.5px #a3e635, 0 18px 40px rgb(0 0 0 / 0.4);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (width < 1024px) {
+  .side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 272px;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 240ms,
+      visibility 240ms;
+  }
+
+  .side[data-open] {
+    visibility: visible;
+    transform: none;
+  }
+
+  .link {
+    min-height: 44px;
+  }
+
+  .toggle {
+    display: inline-flex;
+  }
+
+  .cover {
+    position: fixed;
+    z-index: 30;
+    inset: 0;
+    display: block;
+    background: rgb(3 16 10 / 0.66);
+  }
+
+  .bar {
+    inset: 12px 14px auto;
+  }
+
+  .leave {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side {
+    transition: none;
+  }
+}
+
+/* Paragraphs follow the text around them, not the large landing page size */
+@layer base {
+  .content p {
+    font-size: inherit;
+  }
+}

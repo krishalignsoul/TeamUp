@@ -5,6 +5,7 @@ export const login = {
   emailInvalid: "Please enter a valid email address.",
   passwordRequired: "Password is required.",
   passwordTooShort: "Password must be at least 6 characters.",
+  headline: "Pick your corner.",
   eyebrow: "Log in",
   title: "Welcome back to TeamUp.",
   demo: "Demo mode: form validation runs locally without creating a session.",

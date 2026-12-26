@@ -1,0 +1,244 @@
+.night {
+  position: relative;
+  background:
+    radial-gradient(70% 50% at 50% 70%, #1b2d25, transparent 75%),
+    #07110c;
+}
+
+.stage {
+  padding: 24px 0 72px;
+}
+
+/* Widths keep every ground at the same scale as its neighbours */
+.grounds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  width: min(100% - 24px, 1400px);
+  margin: 0 auto;
+}
+
+.plot {
+  position: relative;
+  width: 34%;
+}
+
+.plot[data-sport="football"] {
+  width: 43%;
+}
+
+.plot[data-sport="cricket"] {
+  width: 28.6%;
+}
+
+.plot[data-sport="badminton"] {
+  width: 26.4%;
+}
+
+.plot:nth-child(n + 4) {
+  width: 33.3%;
+  margin-top: 6px;
+}
+
+.plot[data-sport="football"] {
+  --ball-x: 61.02%;
+  --ball-y: 62.41%;
+}
+
+.plot[data-sport="cricket"] {
+  --ball-x: 62.7%;
+  --ball-y: 68.89%;
+}
+
+.plot[data-sport="badminton"] {
+  --ball-x: 59.41%;
+  --ball-y: 71.95%;
+}
+
+.plot[data-sport="basketball"] {
+  --ball-x: 57.87%;
+  --ball-y: 67.95%;
+}
+
+.plot[data-sport="volleyball"] {
+  --ball-x: 62.81%;
+  --ball-y: 66.34%;
+}
+
+.plot[data-sport="other"] {
+  --ball-x: 63.37%;
+  --ball-y: 66.39%;
+}
+
+.link {
+  display: block;
+  outline: none;
+}
+
+.ground {
+  position: relative;
+  display: block;
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms ease;
+}
+
+.view {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Placed by the point where it touches the court */
+.gear {
+  position: absolute;
+  top: var(--ball-y);
+  left: var(--ball-x);
+  width: var(--ball, 13%);
+  height: auto;
+  max-width: none;
+  transform: translate(-54%, -80%);
+  transform-origin: 54% 80%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The name sits where the front of the ground rises away */
+.sign {
+  position: relative;
+  display: block;
+  width: max-content;
+  margin: -34px 0 0 50%;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.9);
+}
+
+.plot:is([data-sport="cricket"], [data-sport="badminton"]) .sign {
+  margin-top: -4px;
+  margin-left: 40%;
+}
+
+.name {
+  display: block;
+  font-size: clamp(1.25rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: #fff;
+  transition: color 300ms ease;
+}
+
+.count {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: #dbe5df;
+}
+
+.link:focus-visible .sign {
+  border-radius: 4px;
+  outline: 3px solid #a3e635;
+  outline-offset: 6px;
+}
+
+/* The ground under the pointer comes forward; the rest dim */
+.grounds:has(.link:hover, .link:focus-visible) .link:not(:hover, :focus-visible) .ground {
+  filter: brightness(0.42) saturate(0.75);
+}
+
+.link:is(:hover, :focus-visible) .ground {
+  transform: translateY(-8px) scale(1.035);
+}
+
+.link:is(:hover, :focus-visible) .gear {
+  transform: translate(-54%, -80%) scale(1.35);
+}
+
+.link:is(:hover, :focus-visible) .name {
+  color: #a3e635;
+}
+
+/* Lights out until the section is reached, then on in sequence */
+.stage[data-inview="false"] .view,
+.stage[data-inview="false"] .gear {
+  filter: brightness(0.14) saturate(0.6);
+}
+
+.stage[data-inview="true"] :is(.view, .gear) {
+  animation: lights 900ms calc(var(--order) * 260ms + 150ms) both;
+}
+
+@keyframes lights {
+  0%,
+  22% {
+    filter: brightness(0.14) saturate(0.6);
+  }
+
+  12% {
+    filter: brightness(1.25);
+  }
+
+  100% {
+    filter: none;
+  }
+}
+
+/* Phones: the big grounds take the full width, the small ones share it */
+@media (width < 48rem) {
+  .stage {
+    padding: 12px 0 64px;
+  }
+
+  .grounds {
+    width: 100%;
+    row-gap: 26px;
+  }
+
+  .plot[data-sport="football"],
+  .plot[data-sport="basketball"] {
+    width: 104%;
+    margin: 0 -2%;
+  }
+
+  .plot[data-sport="cricket"] {
+    width: 52%;
+  }
+
+  .plot[data-sport="badminton"] {
+    width: 48%;
+  }
+
+  .plot:is([data-sport="volleyball"], [data-sport="other"]) {
+    --ball: 15%;
+    width: 50%;
+  }
+
+  .sign {
+    margin-top: -10px;
+    margin-left: 34%;
+  }
+
+  .plot:is([data-sport="cricket"], [data-sport="badminton"]) .sign {
+    margin-top: 2px;
+    margin-left: 26%;
+  }
+
+  .plot:is([data-sport="football"], [data-sport="basketball"]) .sign {
+    margin-top: -36px;
+    margin-left: 50%;
+  }
+
+  .plot:is([data-sport="football"], [data-sport="basketball"]) .name {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ground,
+  .gear {
+    transition: none;
+  }
+
+  .stage[data-inview="true"] :is(.view, .gear) {
+    animation: none;
+  }
+}

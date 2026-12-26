@@ -11,6 +11,7 @@ export const signup = {
   passwordTooShort: "Password must be at least 8 characters.",
   confirmRequired: "Please confirm your password.",
   mismatch: "Passwords do not match.",
+  headline: "Take your first shot.",
   title: "Create an account",
   description: "Join TeamUp to find players and book local turfs.",
   demo: "Demo mode: form validation runs locally without storing account details.",

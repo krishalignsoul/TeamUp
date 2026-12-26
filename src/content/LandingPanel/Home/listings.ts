@@ -1,0 +1,47 @@
+export const listingLabels = {
+  demo: "Demo listings",
+  loading: "Loading",
+  failed: "We couldn't load",
+  failedHint: "The rest of the page still works. Try this part again in a moment.",
+  retry: "Try again",
+  perHour: "/ hour",
+  nextSlot: "Next free slot:",
+  viewDetails: "View details",
+  allAreas: "All areas",
+  allSports: "All sports",
+} as const;
+
+export const turfsPage = {
+  title: "Find a turf",
+  description: "Every turf here has been approved by the TeamUp team. Filter by sport and area, then open one to see its details.",
+  sport: "Sport",
+  area: "Area",
+  result: "turf",
+  results: "turfs",
+  emptyTitle: "No turfs match yet",
+  emptyDescription: "New turfs appear here as soon as they are approved. Try another sport or area in the meantime.",
+  clear: "Show all turfs",
+  back: "All turfs",
+  sports: "Sports",
+  address: "Address",
+  rate: "Hourly rate",
+  from: "From",
+  rating: "Rating",
+  reviews: "player reviews",
+  slotsTitle: "Free slots",
+  slotsNone: "This turf hasn't shared its slots yet.",
+  matchesTitle: "Matches at this turf",
+  matchesNone: "No open matches here right now.",
+  placesOpen: "places open",
+  bookingTitle: "Booking comes first",
+  bookingDescription: "To join a match, you book your turf slot first. Your place in the match opens once that booking is complete.",
+  bookingNote: "Online booking is still being built, so this page shows listings only for now.",
+  signup: "Create an account",
+  notFound: "Turf not found",
+  notFoundDescription: "This turf isn't listed on TeamUp. It may have been removed, or it may still be waiting for approval.",
+} as const;
+
+export const turfsMetadata = {
+  title: "Find a Turf — TeamUp",
+  description: "Browse approved sports turfs and courts by sport and area on TeamUp.",
+} as const;

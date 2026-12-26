@@ -1,0 +1,148 @@
+/* Real grass, mown in stripes, under evening light */
+.pitch {
+  position: relative;
+  isolation: isolate;
+  background: repeating-linear-gradient(90deg, #1d6330 0 180px, #1a5a2b 180px 360px);
+}
+
+.pitch::before,
+.pitch::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.pitch::before {
+  background: url("/LandingPanel/images/textures/grass.webp") 0 0 / 360px;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+}
+
+.pitch::after {
+  background:
+    radial-gradient(60% 60% at 74% 0%, rgb(255 248 214 / 0.2), transparent 70%),
+    linear-gradient(to bottom, rgb(4 22 11 / 0.5), rgb(4 22 11 / 0.15) 45%, rgb(4 22 11 / 0.6));
+}
+
+.run {
+  position: relative;
+  margin-top: 56px;
+}
+
+.wide {
+  display: none;
+}
+
+.tall {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 56px;
+}
+
+.tall svg path,
+.wide svg path {
+  filter: drop-shadow(0 1px 0 rgb(0 40 14 / 0.5));
+}
+
+.ball {
+  width: 150px;
+}
+
+.cone {
+  position: absolute;
+  width: 8.4%;
+  height: auto;
+  translate: -50% -50%;
+}
+
+/* The kit bag, emptied on the grass */
+.kit {
+  position: relative;
+  width: 118%;
+  max-width: none;
+  margin: 34px 0 -30px -4%;
+}
+
+.steps {
+  position: relative;
+  z-index: 11;
+  display: grid;
+  gap: 60px;
+  padding: 10px 0 20px 88px;
+  text-shadow: 0 1px 12px rgb(3 26 11 / 0.7);
+}
+
+.number {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #d9f99d;
+}
+
+@media (width >= 64rem) {
+  .run {
+    aspect-ratio: 1088 / 510;
+    margin-top: 40px;
+  }
+
+  .tall {
+    display: none;
+  }
+
+  .wide {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  .ball {
+    width: 226px;
+  }
+
+  .kit {
+    position: absolute;
+    top: -150px;
+    right: calc((min(100vw, 1152px) - 100vw) / 2 - 10px);
+    width: min(690px, 82vw - 446px);
+    margin: 0;
+  }
+
+  .steps {
+    display: block;
+    height: 100%;
+    padding: 0;
+  }
+
+  /* Each step sits in a bend of the line */
+  .step {
+    position: absolute;
+    width: 22%;
+  }
+
+  .step:nth-child(1) {
+    top: 39%;
+    left: 0;
+  }
+
+  .step:nth-child(2) {
+    width: 20%;
+    top: 21.5%;
+    left: 27.6%;
+  }
+
+  .step:nth-child(3) {
+    top: 53%;
+    left: 53.3%;
+  }
+
+  .step:nth-child(4) {
+    top: 25.5%;
+    left: 78%;
+  }
+
+  .number {
+    font-size: 1.375rem;
+  }
+}

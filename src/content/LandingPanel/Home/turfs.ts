@@ -73,9 +73,12 @@ export const FEATURED_TURFS: TurfItem[] = [
 ];
 
 export const turfBooking = {
-  eyebrow: "05 / Play reservations",
-  titleFirstLine: "Choose your",
-  titleSecondLine: "court.",
-  description: "Select a venue to preview its sports, facilities and hourly rate.",
-  rateUnit: "/ hour",
+  title: "The Perfect Place to Play.",
+  description: "Approved turfs with clear prices, so you know what you're paying before you pick up your kit.",
+  viewAll: "View all turfs",
+  areaLabel: "Filter turfs by area",
+  keysLabel: "Pick a key to open its ground",
+  emptyTitle: "The first turfs are on their way",
+  emptyDescription: "Turfs show up here once they are approved. Create an account and you'll be ready when they do.",
+  emptyAction: "Create an account",
 } as const;

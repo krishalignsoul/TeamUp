@@ -1,0 +1,91 @@
+.rooftop {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+  filter: brightness(1.12) saturate(1.08);
+}
+
+.flare {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(26vw 26vw at 12% 11%, rgb(255 246 214 / 0.55), transparent 70%),
+    radial-gradient(18vw 18vw at 72% 26%, rgb(255 246 214 / 0.42), transparent 70%),
+    radial-gradient(14vw 14vw at 96% 24%, rgb(255 246 214 / 0.4), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+.title {
+  max-width: 12ch;
+  color: #fff;
+  font-size: clamp(2.8rem, 9.4vw, 9rem);
+  font-weight: 500;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+
+.rooftop[data-inview="false"] .photo {
+  filter: brightness(0.22) saturate(0.4);
+}
+
+.rooftop[data-inview="false"] .flare {
+  opacity: 0;
+}
+
+.rooftop[data-inview="true"] .photo {
+  animation: warm 1500ms 200ms both;
+}
+
+.rooftop[data-inview="true"] .flare {
+  animation: strike 1500ms 200ms both;
+}
+
+@keyframes warm {
+  0%,
+  20%,
+  32% {
+    filter: brightness(0.22) saturate(0.4);
+  }
+
+  14%,
+  27% {
+    filter: brightness(0.75) saturate(0.8);
+  }
+
+  100% {
+    filter: brightness(1.12) saturate(1.08);
+  }
+}
+
+@keyframes strike {
+  0%,
+  20%,
+  32% {
+    opacity: 0;
+  }
+
+  14%,
+  27%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* The lamps only line up with the photo when it is shown wide */
+@media (min-aspect-ratio: 3 / 2) {
+  .flare {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rooftop[data-inview="true"] .photo,
+  .rooftop[data-inview="true"] .flare {
+    animation: none;
+  }
+}

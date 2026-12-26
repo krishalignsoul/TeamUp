@@ -1,52 +1,32 @@
-import Link from "next/link";
-import { FEATURE_MILESTONES, introduction } from "@/content/LandingPanel/Home/introduction";
+import Image from "next/image";
+import { ASSETS } from "@/constants/assets";
+import { introduction, STEPS } from "@/content/LandingPanel/Home/introduction";
+import styles from "./Introduction.module.css";
+import PitchRun from "./PitchRun";
 
 export default function Introduction() {
   return (
-    <section
-      id="introduction"
-      className="scroll-mt-24 border-t border-white/60 bg-[#f6f8f5] py-16 sm:py-20"
-    >
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#16a34a]">
-            {introduction.eyebrow}
-          </span>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0f1a14] sm:text-4xl">
-            {introduction.title}
-          </h2>
-          <p className="mt-3 text-sm text-[#4b6355] sm:text-base">
-            {introduction.description}
-          </p>
-        </div>
+    <section id="introduction" className={`${styles.pitch} scroll-mt-16 overflow-hidden py-20 text-white sm:py-28`}>
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <h2 className="max-w-[12ch] text-balance text-5xl font-medium leading-[.94] tracking-[-.06em] text-white md:text-7xl lg:text-8xl">
+          {introduction.title}
+        </h2>
 
-        <ol className="relative space-y-8 border-l-2 border-[#d5ddd7] pl-6 sm:pl-8">
-          {FEATURE_MILESTONES.map((item) => (
-            <li key={item.id} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-[33px] top-2 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#16a34a] bg-[#e8f8ee] sm:-left-[41px]"
-              />
-              <div className="rounded-[20px] border border-[#e3e8e4] bg-white p-6 transition-colors hover:border-[#b9d9c4]">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#16a34a]">
-                    {item.eyebrow}
-                  </span>
-                  <Link
-                    href={item.href}
-                    className="text-xs font-semibold text-[#0f1a14] transition-colors hover:text-[#16a34a]"
-                  >
-                    {item.cta} &rarr;
-                  </Link>
-                </div>
-                <h3 className="mt-1.5 text-lg font-bold text-[#0f1a14]">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4b6355]">
-                  {item.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Image src={ASSETS.GEAR.KIT} alt="" width={1560} height={915} sizes="(max-width: 1024px) 118vw, 690px" className={styles.kit} />
+
+        <PitchRun>
+          <ol className={styles.steps}>
+            {STEPS.map((step, idx) => (
+              <li key={step.id} className={styles.step}>
+                <span aria-hidden="true" className={styles.number}>
+                  {idx + 1}
+                </span>
+                <h3 className="text-4xl font-medium leading-none tracking-[-.05em] lg:text-5xl">{step.title}</h3>
+                <p className="mt-3 max-w-[26ch] text-pretty text-lg leading-snug">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+        </PitchRun>
       </div>
     </section>
   );
