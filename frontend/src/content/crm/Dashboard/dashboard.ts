@@ -1,9 +1,3 @@
-export interface NavItem {
-  id: string;
-  label: string;
-  badge?: number;
-}
-
 export interface RevenuePoint {
   label: string;
   total: number;
@@ -38,45 +32,37 @@ export interface MarketItem {
   percent: number;
 }
 
-export const SIDEBAR_PRIMARY_NAV: NavItem[] = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "analytics", label: "Analytics" },
-  { id: "leads", label: "Leads" },
-  { id: "deals", label: "Deals" },
-  { id: "venues", label: "Companies" },
-  { id: "contacts", label: "Contacts" },
-  { id: "calendar", label: "Calendar" },
-  { id: "campaigns", label: "Campaigns" },
-  { id: "messages", label: "Messages", badge: 3 },
-  { id: "team", label: "Team" },
-  { id: "reports", label: "Reports" },
-];
-
-export const SIDEBAR_SECONDARY_NAV: NavItem[] = [
-  { id: "settings", label: "Settings" },
-  { id: "help", label: "Help Center" },
-];
-
 export const DASHBOARD_HEADER = {
-  brand: "TeamUp",
-  brandSub: "CRM",
-  searchPlaceholder: "Search deals, leads, venues...",
-  shortcut: "⌘K",
   dateLabel: "Overview — Thursday, December 24",
   greeting: "Hello, Marta",
   summary: "5 deals close this week, worth ₹2,73,350.",
   exportLabel: "Export",
   newDealLabel: "New deal",
-  storageLabel: "Cloud Storage",
-  storagePercent: 63,
-  storageDetail: "6.3 GB of 10 GB used",
-  teamCountLabel: "+4",
-  avatars: [
-    "/LandingPanel/images/reviews/player-1.jpg",
-    "/LandingPanel/images/reviews/player-2.jpg",
-    "/LandingPanel/images/reviews/player-3.jpg",
-  ],
 } as const;
+
+export const REVENUE_SUMMARY = {
+  title: "Revenue booked",
+  period: "2026 · won deals",
+  value: "₹48,95,570",
+  delta: "+19.2%",
+  comparison: "vs. the same days of 2025",
+} as const;
+
+export const PIPELINE_SUMMARY = {
+  title: "Pipeline by stage",
+  open: "₹8.48L open",
+  link: "Board →",
+} as const;
+
+export const MARKETS_SUMMARY = {
+  title: "Top markets",
+  period: "2026 to date",
+  link: "All →",
+} as const;
+
+/** Striped fill shared by the revenue bars and the pipeline bars. */
+export const STRIPED_FILL =
+  "repeating-linear-gradient(-45deg, color-mix(in srgb, var(--color-mint) 32%, transparent) 0px, color-mix(in srgb, var(--color-mint) 32%, transparent) 3px, color-mix(in srgb, var(--color-dark-forest) 86%, transparent) 3px, color-mix(in srgb, var(--color-dark-forest) 86%, transparent) 8px)";
 
 export const MONTHLY_REVENUE: RevenuePoint[] = [
   {

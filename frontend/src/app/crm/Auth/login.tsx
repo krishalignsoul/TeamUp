@@ -7,7 +7,7 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 import Link from "next/link";
 import { useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
-import { authOptions, login } from "@/content/CRM/Auth/login";
+import { authOptions, login } from "@/content/crm/Auth/login";
 
 export default function LoginForm({ active }: { active: boolean }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -33,7 +33,7 @@ export default function LoginForm({ active }: { active: boolean }) {
         }
 
         setMessage("");
-        window.history.pushState(null, "", CRM_ROUTES.otp);
+        window.history.pushState(null, "", CRM_ROUTES.verifyOtp);
       }}
       onInput={() => setMessage("")}
     >

@@ -4,12 +4,11 @@ import { CRM_ROUTES, LANDING_ROUTES, TURF_ROUTES } from "./src/constants/routes"
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
-      { source: CRM_ROUTES.root, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.register, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.forgotPassword, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.resetPassword, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.otp, destination: CRM_ROUTES.login },
-      { source: CRM_ROUTES.dashboard, destination: CRM_ROUTES.dashboardPage },
+      { source: CRM_ROUTES.login, destination: `${CRM_ROUTES.root}?auth=login` },
+      { source: CRM_ROUTES.register, destination: `${CRM_ROUTES.root}?auth=register` },
+      { source: CRM_ROUTES.forgotPassword, destination: `${CRM_ROUTES.root}?auth=forgot-password` },
+      { source: CRM_ROUTES.resetPassword, destination: `${CRM_ROUTES.root}?auth=reset-password` },
+      { source: CRM_ROUTES.verifyOtp, destination: `${CRM_ROUTES.root}?auth=verify-otp` },
     ];
   },
   async redirects() {

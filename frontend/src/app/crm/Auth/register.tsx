@@ -7,9 +7,9 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 import Link from "next/link";
 import { useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
-import { authOptions } from "@/content/CRM/Auth/login";
-import { register } from "@/content/CRM/Auth/register";
-import { ProviderButtons } from "./LoginForm";
+import { authOptions } from "@/content/crm/Auth/login";
+import { register } from "@/content/crm/Auth/register";
+import { ProviderButtons } from "./login";
 
 export default function RegisterForm({ active }: { active: boolean }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +25,7 @@ export default function RegisterForm({ active }: { active: boolean }) {
         event.currentTarget.reset();
         setShowPassword(false);
         setMessage("");
-        window.history.pushState(null, "", CRM_ROUTES.root);
+        window.history.pushState(null, "", CRM_ROUTES.login);
       }}
       onInput={() => setMessage("")}
     >
@@ -121,11 +121,11 @@ export default function RegisterForm({ active }: { active: boolean }) {
       <p className="mt-4 text-center text-sm text-secondary-text md:text-[max(13px,1.55cqw)]">
         {register.loginPrompt}{" "}
         <Link
-          href={CRM_ROUTES.root}
+          href={CRM_ROUTES.login}
           prefetch={false}
           onNavigate={(event) => {
             event.preventDefault();
-            window.history.pushState(null, "", CRM_ROUTES.root);
+            window.history.pushState(null, "", CRM_ROUTES.login);
           }}
           className="ml-1 font-bold text-emerald hover:underline"
         >

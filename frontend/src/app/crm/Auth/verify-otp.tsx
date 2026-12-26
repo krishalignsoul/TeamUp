@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
-import { otp } from "@/content/CRM/Auth/otp";
+import { otp } from "@/content/crm/Auth/verifyOtp";
 
 export default function OtpForm({ active }: { active: boolean }) {
   const router = useRouter();
@@ -165,7 +165,7 @@ export default function OtpForm({ active }: { active: boolean }) {
 
       <p className="mt-3 text-center text-sm">
         <Link
-          href={CRM_ROUTES.root}
+          href={CRM_ROUTES.login}
           prefetch={false}
           onNavigate={(event) => {
             event.preventDefault();
@@ -173,7 +173,7 @@ export default function OtpForm({ active }: { active: boolean }) {
             setMessage("");
             setVerified(false);
             setCooldown(30);
-            window.history.pushState(null, "", CRM_ROUTES.root);
+            window.history.pushState(null, "", CRM_ROUTES.login);
           }}
           className="font-bold text-emerald hover:underline"
         >

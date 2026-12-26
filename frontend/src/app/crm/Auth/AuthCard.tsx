@@ -1,23 +1,35 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
-import { login } from "@/content/CRM/Auth/login";
-import { otp } from "@/content/CRM/Auth/otp";
-import { forgotPassword, resetPassword } from "@/content/CRM/Auth/passwordRecovery";
-import { register } from "@/content/CRM/Auth/register";
-import LoginForm from "./LoginForm";
-import OtpForm from "./OtpForm";
-import PasswordRecoveryForm from "./PasswordRecoveryForm";
-import RegisterForm from "./RegisterForm";
+import { login } from "@/content/crm/Auth/login";
+import { otp } from "@/content/crm/Auth/verifyOtp";
+import { forgotPassword, resetPassword } from "@/content/crm/Auth/passwordRecovery";
+import { register } from "@/content/crm/Auth/register";
+import LoginForm from "./login";
+import OtpForm from "./verify-otp";
+import PasswordRecoveryForm from "./password-recovery";
+import RegisterForm from "./register";
 
-export default function AuthPage() {
+export type AuthScreen = "login" | "register" | "forgot-password" | "reset-password" | "verify-otp";
+
+const SCREENS: Partial<Record<string, AuthScreen>> = {
+  [CRM_ROUTES.register]: "register",
+  [CRM_ROUTES.forgotPassword]: "forgot-password",
+  [CRM_ROUTES.resetPassword]: "reset-password",
+  [CRM_ROUTES.verifyOtp]: "verify-otp",
+};
+
+/** The server picks the first screen (`initial`). After that the forms change the URL without a reload, so the card can slide. */
+export default function AuthCard({ initial }: { initial: AuthScreen }) {
   const pathname = usePathname();
-  const resetting = pathname === CRM_ROUTES.resetPassword;
-  const recovering = resetting || pathname === CRM_ROUTES.forgotPassword;
-  const verifyingOtp = pathname === CRM_ROUTES.otp;
-  const right = resetting || verifyingOtp || pathname === CRM_ROUTES.register;
+  const [first] = useState({ pathname, screen: initial });
+  const auth = pathname === first.pathname ? first.screen : SCREENS[pathname] ?? "login";
+  const resetting = auth === "reset-password";
+  const recovering = resetting || auth === "forgot-password";
+  const verifyingOtp = auth === "verify-otp";
+  const right = resetting || verifyingOtp || auth === "register";
   const leftContent = recovering ? forgotPassword : login;
   const rightContent = recovering ? resetPassword : verifyingOtp ? otp : register;
   const current = right ? rightContent : leftContent;

@@ -21,13 +21,24 @@ export const ROUTES = LANDING_ROUTES;
 
 export const CRM_ROUTES = {
   root: "/crm",
-  login: "/CRM/Auth",
+  login: "/crm/login",
   register: "/crm/register",
   forgotPassword: "/crm/forgot-password",
   resetPassword: "/crm/reset-password",
-  otp: "/crm/otp",
+  verifyOtp: "/crm/verify-otp",
   dashboard: "/crm/dashboard",
-  dashboardPage: "/CRM/Dashboard",
+  analytics: "/crm/analytics",
+  leads: "/crm/leads",
+  deals: "/crm/deals",
+  companies: "/crm/companies",
+  contacts: "/crm/contacts",
+  calendar: "/crm/calendar",
+  campaigns: "/crm/campaigns",
+  messages: "/crm/messages",
+  team: "/crm/team",
+  reports: "/crm/reports",
+  settings: "/crm/settings",
+  help: "/crm/help",
 } as const;
 
 export const TURF_ROUTES = {

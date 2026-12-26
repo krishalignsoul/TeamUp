@@ -7,8 +7,8 @@ MIT License, Copyright (c) JohnnyCSilva (João Silva)
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CRM_ROUTES } from "@/constants/routes";
-import { forgotPassword, resetPassword } from "@/content/CRM/Auth/passwordRecovery";
-import { register } from "@/content/CRM/Auth/register";
+import { forgotPassword, resetPassword } from "@/content/crm/Auth/passwordRecovery";
+import { register } from "@/content/crm/Auth/register";
 
 export default function PasswordRecoveryForm({ active, reset }: { active: boolean; reset: boolean }) {
   const [complete, setComplete] = useState(false);
@@ -98,11 +98,11 @@ export default function PasswordRecoveryForm({ active, reset }: { active: boolea
       )}
       <p className="mt-4 text-center text-sm">
         <Link
-          href={CRM_ROUTES.root}
+          href={CRM_ROUTES.login}
           prefetch={false}
           onNavigate={(event) => {
             event.preventDefault();
-            window.history.pushState(null, "", CRM_ROUTES.root);
+            window.history.pushState(null, "", CRM_ROUTES.login);
           }}
           className="font-bold text-emerald hover:underline"
         >
